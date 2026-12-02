@@ -332,10 +332,15 @@ export class AeroflyFlightService {
      *
      * @param simBriefUserName
      * @param getWeatherFromDestination 0 for origin, 1 for destination, -1 for none at all
+     * @param keepTocTod do not remove TOC / TOD waypoints
      */
-    async importFlightplanFromSimBrief(simBriefUserName: string, getWeatherFromDestination: number = 0) {
+    async importFlightplanFromSimBrief(
+        simBriefUserName: string,
+        getWeatherFromDestination: number = 0,
+        keepTocTod: boolean = false,
+    ) {
         try {
-            await fetchSimBriefToAerofly(simBriefUserName, this.aeroflyFlight, getWeatherFromDestination);
+            await fetchSimBriefToAerofly(simBriefUserName, this.aeroflyFlight, getWeatherFromDestination, keepTocTod);
         } catch (error) {
             if (error instanceof Error && error.message.includes("Unknown UserID")) {
                 this.config.simBriefUserName = "";

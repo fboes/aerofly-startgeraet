@@ -8,6 +8,7 @@ import { fmt } from "../../../core/formatter/format.js";
 export type ImportSimBriefWebComponentState = {
     simBriefUserName: string;
     useSimBriefWeather: number;
+    keepSimBriefTocTod: boolean;
 };
 
 export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent {
@@ -20,6 +21,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
         importSimBrief: HTMLButtonElement;
         quickAction: HTMLButtonElement;
         useSimBriefWeather: HTMLSelectElement;
+        keepSimBriefTocTod: HTMLInputElement;
         dialog: HTMLDialogElement;
     };
 
@@ -49,6 +51,10 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
             <option value="-1">Do not use SimBrief weather</option>
         </select>
     </div>
+    <div class="form-group w-100">
+      <label for="setting-simbrief-toctod">Do not remove TOC/TOD waypoints on import</label>
+      <input id="setting-simbrief-toctod" type="checkbox" value="1" />
+    </div>
     <button id="import-simbrief" class="w-100" autofocus="autofocus">Import flight plan from SimBrief</button>
   </section>
 
@@ -65,6 +71,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
             quickAction: this.querySelector("#simbrief-quick-action") as HTMLButtonElement,
             importSimBrief: this.querySelector("#import-simbrief") as HTMLButtonElement,
             useSimBriefWeather: this.querySelector("#setting-simbrief-weather") as HTMLSelectElement,
+            keepSimBriefTocTod: this.querySelector("#setting-simbrief-toctod") as HTMLInputElement,
             dialog: this.querySelector("dialog") as HTMLDialogElement,
         };
     }
@@ -73,6 +80,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
         return {
             simBriefUserName: this.elements.simBriefUserName.value,
             useSimBriefWeather: Number(this.elements.useSimBriefWeather.value),
+            keepSimBriefTocTod: this.elements.keepSimBriefTocTod.checked,
         };
     }
 
@@ -85,6 +93,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
         this.subscribeToStateUpdates((state) => {
             this.elements.simBriefUserName.value = state.config.simBriefUserName;
             this.elements.useSimBriefWeather.value = state.config.useSimBriefWeather.toString();
+            this.elements.keepSimBriefTocTod.checked = state.config.keepSimBriefTocTod;
         });
 
         this.elements.importSimBrief.addEventListener("click", this.handleClick);

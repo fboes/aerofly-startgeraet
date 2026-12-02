@@ -248,6 +248,7 @@ export class MenuCommand extends BaseControllerCommand {
             await this.controller.importFlightplanFromSimBrief(
                 simBriefUserName,
                 this.controller.config.useSimBriefWeather,
+                this.controller.config.keepSimBriefTocTod,
             );
         } else {
             const filename =

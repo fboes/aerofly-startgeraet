@@ -255,7 +255,12 @@ export class AeroflyFlightServiceHandler {
         try {
             this.service.config.simBriefUserName = simBrief.simBriefUserName;
             this.service.config.useSimBriefWeather = simBrief.useSimBriefWeather;
-            await this.service.importFlightplanFromSimBrief(simBrief.simBriefUserName, simBrief.useSimBriefWeather);
+            this.service.config.keepSimBriefTocTod = simBrief.keepSimBriefTocTod;
+            await this.service.importFlightplanFromSimBrief(
+                simBrief.simBriefUserName,
+                simBrief.useSimBriefWeather,
+                simBrief.keepSimBriefTocTod,
+            );
             this.sendStateUpdate();
         } catch (error) {
             return createNotificationErrorPayload(error);

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [2.8.3] - 2026-12-02
+
+- Fixed SimBrief import, keeping LAT/LNG waypoints on import
+- Improved SimBrief import, adding option to remove TOC/TOD waypoint on import
+
 ## [2.8.2] - 2026-11-28
 
 - Fixing MacOS closing behavior
@@ -64,7 +69,7 @@
 
 ## [2.4.0] 2026-09-05
 
-- Changed organisation of default application constants
+- Changed organization of default application constants
 - Added tests to Github workflow
 - Added mission generator button web component
 - Added quick flight plan generator

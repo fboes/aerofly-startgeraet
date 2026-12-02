@@ -25,14 +25,16 @@ import { ErrorDetail } from "../util/ErrorFormatted.js";
  * @param username
  * @param flight
  * @param useDestinationWeather 0 for origin, 1 for destination, -1 for none at all
+ * @param keepTocTod do not remove TOC / TOD waypoints
  */
 export async function fetchSimBriefToAerofly(
     username: string,
     flight: AeroflyFlight,
     useDestinationWeather: number = 0,
+    keepTocTod: boolean = false,
 ): Promise<void> {
     const simbriefPayload = await fetchSimBriefFlightPlan(username);
-    convertMission(simbriefPayload, flight, useDestinationWeather);
+    convertMission(simbriefPayload, flight, useDestinationWeather, keepTocTod);
 }
 
 /**
@@ -40,11 +42,13 @@ export async function fetchSimBriefToAerofly(
  * @param simbriefPayload
  * @param flight
  * @param useDestinationWeather 0 for origin, 1 for destination, -1 for none at all
+ * @param keepTocTod do not remove TOC / TOD waypoints
  */
 export function convertMission(
     simbriefPayload: SimBriefApiPayload,
     flight: AeroflyFlight,
     useDestinationWeather: number = 0,
+    keepTocTod: boolean = false,
 ): void {
     if (useDestinationWeather >= 0) {
         convertWeather(flight, useDestinationWeather === 0 ? simbriefPayload.origin : simbriefPayload.destination);
@@ -127,7 +131,9 @@ export function convertMission(
 
     flight.timeUtc = new AeroflyTimeUtc(new Date(simbriefPayload.times.sched_out));
 
-    const waypoints = getWaypointsFromNavlog(simbriefPayload);
+    const waypoints = getWaypointsFromNavlog(simbriefPayload).filter(
+        (wp) => keepTocTod || (wp.identifier !== "TOC" && wp.identifier !== "TOD"),
+    );
     flight.navigation = AeroflyNavigationConfig.createInFeet(
         Number(simbriefPayload.general.initial_altitude),
         [
@@ -156,18 +162,16 @@ export function convertMission(
 }
 
 function getWaypointsFromNavlog(simbriefPayload: SimBriefApiPayload): AeroflyNavRouteWaypoint[] {
-    const wayPoints = simbriefPayload.navlog
-        .filter((navlogItem) => navlogItem.type !== "ltlg")
-        .map(
-            (navlogItem) =>
-                new AeroflyNavRouteWaypoint(navlogItem.ident, Number(navlogItem.pos_long), Number(navlogItem.pos_lat), {
-                    altitude_ft: Number(navlogItem.altitude_feet),
-                    navaidFrequency:
-                        Number(navlogItem.frequency) > 118
-                            ? Number(navlogItem.frequency) * 1000
-                            : Number(navlogItem.frequency) * 1_000_000,
-                }),
-        );
+    const wayPoints = simbriefPayload.navlog.map(
+        (navlogItem) =>
+            new AeroflyNavRouteWaypoint(navlogItem.ident, Number(navlogItem.pos_long), Number(navlogItem.pos_lat), {
+                altitude_ft: Number(navlogItem.altitude_feet),
+                navaidFrequency:
+                    Number(navlogItem.frequency) > 118
+                        ? Number(navlogItem.frequency) * 1000
+                        : Number(navlogItem.frequency) * 1_000_000,
+            }),
+    );
 
     wayPoints.pop();
     return wayPoints;

@@ -36,6 +36,7 @@ export type ConfigData = {
     mainMcfFilePath: string | null;
     simBriefUserName: string;
     useSimBriefWeather: number;
+    keepSimBriefTocTod: boolean;
     importDirectory: string;
     exportDirectory: string;
     syncTimeOnStartup: boolean;
@@ -56,6 +57,7 @@ export const CONFIG_DEFAULTS: ConfigData = {
     mainMcfFilePath: String(process.env.AEROFLY_USER_DIRECTORY ?? "") || findMainMcfFilePath(),
     simBriefUserName: String(process.env.SIMBRIEF_USERNAME ?? ""),
     useSimBriefWeather: 0,
+    keepSimBriefTocTod: false,
     importDirectory: path.join(os.homedir(), "Downloads"),
     exportDirectory: path.join(os.homedir(), "Downloads"),
     syncTimeOnStartup: false,
@@ -117,6 +119,14 @@ export class Config {
      */
     set useSimBriefWeather(useSimBriefWeather: number) {
         this.conf.set("useSimBriefWeather", useSimBriefWeather);
+    }
+
+    get keepSimBriefTocTod(): boolean {
+        return this.conf.get("keepSimBriefTocTod");
+    }
+
+    set keepSimBriefTocTod(keepSimBriefTocTod: boolean) {
+        this.conf.set("keepSimBriefTocTod", keepSimBriefTocTod);
     }
 
     get importDirectory(): string {

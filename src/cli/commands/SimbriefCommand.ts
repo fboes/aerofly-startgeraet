@@ -29,6 +29,7 @@ export class SimbriefCommand extends BaseControllerCommand {
             await this.controller.importFlightplanFromSimBrief(
                 simBriefUserName,
                 this.controller.config.useSimBriefWeather,
+                this.controller.config.keepSimBriefTocTod,
             );
             writeSuccess("Flightplan imported successfully");
             writeln(
