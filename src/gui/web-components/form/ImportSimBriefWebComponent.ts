@@ -51,9 +51,9 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
             <option value="-1">Do not use SimBrief weather</option>
         </select>
     </div>
-    <div class="form-group w-100">
-      <label for="setting-simbrief-toctod">Do not remove TOC/TOD waypoints on import</label>
+    <div class="form-check w-100">
       <input id="setting-simbrief-toctod" type="checkbox" value="1" />
+      <label for="setting-simbrief-toctod">Do not remove TOC/TOD waypoints on import</label>
     </div>
     <button id="import-simbrief" class="w-100" autofocus="autofocus">Import flight plan from SimBrief</button>
   </section>

@@ -312,7 +312,8 @@ button,
     margin-block-end: 0.1rem;
 }
 
-.form-group {
+.form-group,
+.form-check {
     &:has(input:disabled, select:disabled, button:disabled, .inactive) {
         opacity: 0.54;
         /* WCAG 2.1 AA */
@@ -320,6 +321,22 @@ button,
 
     &:has(input:disabled, select:disabled, button:disabled) {
         cursor: not-allowed;
+    }
+}
+
+.form-check {
+    > * {
+        align-items: center;
+    }
+
+    input {
+        flex-grow: 0;
+    }
+
+    label {
+        font-size: 1rem;
+        margin-block-start: 0;
+        height: auto;
     }
 }
 
@@ -396,7 +413,8 @@ table {
 }
 
 .d-flex,
-.input-group {
+.input-group,
+.form-check {
     display: flex;
     gap: 1rem;
     flex-wrap: wrap;
@@ -417,11 +435,13 @@ table {
     }
 }
 
-.input-group {
+.input-group,
+.form-check {
     flex-wrap: nowrap;
 }
 
-span.d-flex {
+span.d-flex,
+.form-check {
     gap: 0.5rem;
 }
 

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Improved styling of checkboxes
+
 ## [2.8.3] - 2026-12-02
 
 - Fixed SimBrief import, keeping LAT/LNG waypoints on import

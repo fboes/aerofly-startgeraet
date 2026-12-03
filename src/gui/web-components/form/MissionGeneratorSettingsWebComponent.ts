@@ -128,13 +128,14 @@ export class MissionGeneratorSettingsWebComponent extends HTMLElement {
 
         return this.manifest.configuration.map((c) => {
             const div = document.createElement("div");
-            div.classList.add("form-group");
 
             const label = document.createElement("label");
             label.innerText = c.title || c.name;
 
             const input = this.getInput(c);
             this.elements.inputElements.push(input);
+
+            div.classList.add(input.type === "checkbox" ? "form-check" : "form-group");
 
             if (c.unit) {
                 const unitSpan = document.createElement("span");
@@ -145,6 +146,8 @@ export class MissionGeneratorSettingsWebComponent extends HTMLElement {
                 inputGroupSpan.append(input, unitSpan);
 
                 div.append(label, inputGroupSpan);
+            } else if (input.type === "checkbox") {
+                div.append(input, label);
             } else {
                 div.append(label, input);
             }
