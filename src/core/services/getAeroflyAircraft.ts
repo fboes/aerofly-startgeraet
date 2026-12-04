@@ -2,7 +2,7 @@ import AeroflyAircraftLiveries from "@fboes/aerofly-data/data/aircraft-liveries.
 import type { AeroflyAircraft, AeroflyAircraftLivery } from "@fboes/aerofly-data/data/aircraft-liveries.json";
 import type { Config } from "../io/Config.js";
 import path from "node:path";
-import { getAeroflyAircraftFromDirectories } from "@fboes/aerofly-aircraft-parser";
+import { getAeroflyAircraftListing } from "@fboes/aerofly-aircraft-parser";
 
 export const AIRCRAFT_TYPE_HELICOPTER = "helicopter";
 export const AIRCRAFT_TYPE_GILDER = "glider";
@@ -60,7 +60,7 @@ export function addLocalAeroflyAircraft(config: Config): void {
         return;
     }
 
-    const additionalAircraft = getAeroflyAircraftFromDirectories(path.join(config.mainMcfFilePath, "aircraft"));
+    const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfFilePath, "aircraft"));
 
     if (additionalAircraft.length === 0) {
         return;
