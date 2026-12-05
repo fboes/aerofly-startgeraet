@@ -53,6 +53,8 @@ export class NotificationWebComponent extends BaseStateSubscriberWebComponent {
         const output = document.createElement("output");
         const icon = this.getIcon(details.type);
 
+        this.querySelector("output.waiting")?.classList.add("has-stopped");
+
         output.innerHTML = `<startgeraet-icon icon="${html(icon)}"></startgeraet-icon>&nbsp;<span></span>`;
         (output.querySelector("span") as HTMLSpanElement).innerText = details.message;
         this.appendChild(output);

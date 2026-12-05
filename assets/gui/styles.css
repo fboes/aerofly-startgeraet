@@ -73,6 +73,24 @@ startgeraet-footer {
 
 /* ----- General ------------------------------------------------------------ */
 
+@keyframes hourglass-turning {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(180deg);
+    }
+
+    50% {
+        transform: rotate(180deg);
+    }
+
+    75% {
+        transform: rotate(0deg);
+    }
+}
+
 h1 {
     font-size: 1.2rem;
     font-weight: var(--fontweight-normal);
@@ -555,6 +573,12 @@ startgeraet-notification {
 
         &.waiting {
             background-color: var(--color-black);
+
+            &:not(.has-stopped) {
+                startgeraet-icon {
+                    animation: hourglass-turning 2s linear infinite;
+                }
+            }
         }
 
         &.is-visible {
