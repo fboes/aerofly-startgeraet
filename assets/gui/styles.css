@@ -574,9 +574,15 @@ startgeraet-notification {
         &.waiting {
             background-color: var(--color-black);
 
-            &:not(.has-stopped) {
+            startgeraet-icon {
+                animation: hourglass-turning 2s linear infinite;
+            }
+
+            &.has-stopped {
+                opacity: 0.5;
+
                 startgeraet-icon {
-                    animation: hourglass-turning 2s linear infinite;
+                    animation: none;
                 }
             }
         }
