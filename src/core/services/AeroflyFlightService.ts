@@ -24,7 +24,7 @@ import * as AeroflyFlightHelper from "../util/AeroflyFlightHelper.js";
 import { MetarToAeroflyFlightConverter } from "../converter/other/MetarToAeroflyFlightConverter.js";
 import { AeroflyFlightFallback } from "../data/AeroflyFlightFallback.js";
 import { RoutePlanService, type RoutePlanServiceLeg, type RoutePlanServiceRoute } from "./RoutePlanService.js";
-import { findAeroflyAircraft } from "./getAeroflyAircraft.js";
+import { addLocalAeroflyAircraft, findAeroflyAircraft } from "./getAeroflyAircraft.js";
 import type { AeroflylightCategoryUs, AeroflylightCategoryIcao } from "../util/AeroflyFlightHelper.js";
 import type { AeroflySettingsFlightConfiguration } from "@fboes/aerofly-custom-missions/types/dto-flight/AeroflySettingsFlight.js";
 import { UpdateCheckService, type GithubReleaseApiPayload } from "./UpdateCheckService.js";
@@ -75,6 +75,7 @@ export class AeroflyFlightService {
     private readonly aeroflyMainConfigReader: AeroflyMainConfigReader;
 
     constructor(public readonly config: Config) {
+        addLocalAeroflyAircraft(this.config);
         this.aeroflyMainConfigReader = new AeroflyMainConfigReader(this.config);
         this.aeroflyFlight = new AeroflyFlightFallback();
         this.setAircraft(this.aeroflyFlight.aircraft.name, this.aeroflyFlight.aircraft.paintscheme);

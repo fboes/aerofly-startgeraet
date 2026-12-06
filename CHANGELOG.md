@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Added support for adding local custom aircraft to aircraft selection list
+
 ## [2.8.4] - 2026-12-06
 
 - Improved styling of checkboxes

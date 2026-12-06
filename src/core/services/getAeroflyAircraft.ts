@@ -1,5 +1,8 @@
 import AeroflyAircraftLiveries from "@fboes/aerofly-data/data/aircraft-liveries.json" with { type: "json" };
 import type { AeroflyAircraft, AeroflyAircraftLivery } from "@fboes/aerofly-data/data/aircraft-liveries.json";
+import type { Config } from "../io/Config.js";
+import path from "node:path";
+import { getAeroflyAircraftListing } from "@fboes/aerofly-aircraft-parser";
 
 export const AIRCRAFT_TYPE_HELICOPTER = "helicopter";
 export const AIRCRAFT_TYPE_GILDER = "glider";
@@ -44,4 +47,24 @@ export function findAeroflyLiveryByIcaoCode(
  */
 export function findAeroflyAircraftByTag(tag: string): AeroflyAircraft[] {
     return AeroflyAircraftLiveries.filter((aircraft) => aircraft.tags?.includes(tag));
+}
+
+/**
+ * Add local Aerofly FS aircraft from the given config to the global AeroflyAircraftLiveries list.
+ * This allows to use local aircraft in the AeroflyFlightService.
+ *
+ * @param config The configuration object containing the main MCF file path.
+ */
+export function addLocalAeroflyAircraft(config: Config): void {
+    if (!config.mainMcfFilePath) {
+        return;
+    }
+
+    const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfFilePath, "aircraft"));
+
+    if (additionalAircraft.length === 0) {
+        return;
+    }
+
+    AeroflyAircraftLiveries.push(...additionalAircraft);
 }
