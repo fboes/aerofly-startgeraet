@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.8.4] - 2026-12-06
+
 - Improved styling of checkboxes
 - Increased API timeout from 5 seconds to 15 seconds
 
