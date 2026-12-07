@@ -36,7 +36,7 @@ Supported flight plan file formats:
 | [Microsoft FS 2024 `pln`](https://docs.flightsimulator.com/msfs2024/html/5_Content_Configuration/Mission_XML_Files/Flight_Plan_XML_Properties.htm) | ✅ <sup>2)</sup> |                  |
 | [X-Plane 11 / 12 `fms`](https://developer.x-plane.com/article/flightplan-files-v11-fms-file-format/)                                               | ✅               |                  |
 | [Garmin / Infinite Flight `fpl`](https://www8.garmin.com/xmlschemas/FlightPlanv1.xsd)                                                              | ✅               |                  |
-| [SimBrief API](./docs/importing-flightplans.md)                                                                                                    | ✅ <sup>1)</sup> |                  |
+| [SimBrief API](./docs/flight-plan-import.md)                                                                                                       | ✅ <sup>1)</sup> |                  |
 | [Aviation Weather Center METAR API](https://aviationweather.gov/)                                                                                  | ✅ <sup>3)</sup> |                  |
 | GeoJSON                                                                                                                                            | ✅               | ✅               |
 | Keyhole Markup Language (KML)                                                                                                                      |                  | ✅               |

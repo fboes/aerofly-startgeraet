@@ -6,6 +6,6 @@ export const DIR_ASSETS = path.join(DIR_ROOT, "assets");
 export const DIR_ARTIFACTS = path.join(DIR_ROOT, "artifacts");
 
 export function poiDirectory(config: Config) {
-    const directory = config.mainMcfFilePath ?? config.importDirectory;
+    const directory = config.mainMcfDirectory ?? config.importDirectory;
     return path.join(directory, "scenery", "poi");
 }

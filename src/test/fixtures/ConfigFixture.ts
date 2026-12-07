@@ -20,7 +20,7 @@ export class ConfigFixture extends Config {
         });
 
         this.conf.clear();
-        this.mainMcfFilePath = DIR_FIXTURE;
+        this.mainMcfDirectory = DIR_FIXTURE;
         this.importDirectory = DIR_FIXTURE;
     }
 }

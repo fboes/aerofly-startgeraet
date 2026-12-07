@@ -91,7 +91,7 @@ export class AeroflyFlightServiceHandler {
 
     registerHandlers() {
         this.ipcMain.handle("config:set", (event: IpcMainInvokeEvent, config: SettingsWebComponentState) => {
-            this.service.config.mainMcfFilePath = config.mainMcfFilePath;
+            this.service.config.mainMcfDirectory = config.mainMcfFilePath;
             this.service.config.theme = config.theme;
             nativeTheme.themeSource = config.theme;
             this.service.config.fontSizePercent = config.fontSizePercent;
@@ -206,7 +206,8 @@ export class AeroflyFlightServiceHandler {
         const result = await dialog.showOpenDialog(this.win, {
             title: "Select Aerofly Main Configuration File",
             defaultPath:
-                payload.mainMcfFilePath || (this.service.config.mainMcfFilePath ?? this.service.config.importDirectory),
+                payload.mainMcfFilePath ||
+                (this.service.config.mainMcfDirectory ?? this.service.config.importDirectory),
             properties: ["openFile"],
             filters: [
                 {
@@ -225,7 +226,7 @@ export class AeroflyFlightServiceHandler {
             if (!filepath) {
                 return createNotificationPayload("No file selected", "error");
             }
-            this.service.config.mainMcfFilePath = path.dirname(filepath);
+            this.service.config.mainMcfDirectory = path.dirname(filepath);
             this.sendStateUpdate();
         } catch (error) {
             return createNotificationErrorPayload(error);
