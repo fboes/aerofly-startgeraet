@@ -19,18 +19,18 @@ export class AeroflyMainConfigReader {
     constructor(private config: Config) {}
 
     get mainCfgFileName() {
-        if (!this.config.mainMcfFilePath) {
-            throw new AeroflyMainConfigReaderError("mainMcfFilePath is not defined in the config.");
+        if (!this.config.mainMcfDirectory) {
+            throw new AeroflyMainConfigReaderError("main.mcf directory is not defined in the config.");
         }
 
-        if (!fs.existsSync(this.config.mainMcfFilePath)) {
+        if (!fs.existsSync(this.config.mainMcfDirectory)) {
             throw new AeroflyMainConfigReaderError(
-                `The specified mainMcfFilePath does not exist: {{ this.config.mainMcfFilePath }}`,
-                { mainMcfFilePath: this.config.mainMcfFilePath },
+                `The specified main.mcf directory does not exist: {{ mainMcfDirectory }}`,
+                { mainMcfDirectory: this.config.mainMcfDirectory },
             );
         }
 
-        const filename = path.join(this.config.mainMcfFilePath, "main.mcf");
+        const filename = path.join(this.config.mainMcfDirectory, "main.mcf");
 
         if (!fs.existsSync(filename)) {
             throw new AeroflyMainConfigReaderError(`The main.cfg does not exists at {{ filename }}`, {

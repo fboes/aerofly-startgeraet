@@ -37,7 +37,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
 
     <section>
         <div class="form-group">
-            <label for="settings-mainmcffilepath"><code>main.mcf</code> file path</label>
+            <label for="settings-mainmcffilepath">Directory containing main.mcf file</label>
             <span class="d-flex">
                 <input id="settings-mainmcffilepath" type="text" required />
                 <button id="choose-mainmcffilepath">Choose</button>

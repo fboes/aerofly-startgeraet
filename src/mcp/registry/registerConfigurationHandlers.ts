@@ -29,12 +29,12 @@ export function registerConfigurationHandlers(server: McpServer, config: Config)
             title: `Set configuration of MCP server`,
             description: `Update the basic settings of the MCP server, like data needed to interface with Aerofly FS 4 as well as the local file system. After updating will return the new configuration state.`,
             inputSchema: z.object({
-                mainMcfFilePath: z
+                mainMcfDirectory: z
                     .string()
                     .trim()
                     .optional()
                     .describe(
-                        `Absolute path to the \`main.mcf\` file. This file is the main interface to Aerofly FS 4 and is crucial for reading and writting mission data to Aerofly FS 4.`,
+                        `Absolute directory containing the \`main.mcf\` file. This file is the main interface to Aerofly FS 4 and is crucial for reading and writting mission data to Aerofly FS 4.`,
                     ),
                 simBriefUserName: ZodExtra.simBriefUsername()
                     .optional()
@@ -50,14 +50,14 @@ export function registerConfigurationHandlers(server: McpServer, config: Config)
             },
         },
         ({
-            mainMcfFilePath,
+            mainMcfDirectory,
             simBriefUserName,
         }: {
-            mainMcfFilePath?: string;
+            mainMcfDirectory?: string;
             simBriefUserName?: string;
         }): CallToolResult => {
-            if (mainMcfFilePath !== undefined) {
-                config.mainMcfFilePath = mainMcfFilePath;
+            if (mainMcfDirectory !== undefined) {
+                config.mainMcfDirectory = mainMcfDirectory;
             }
             if (simBriefUserName !== undefined) {
                 config.simBriefUserName = simBriefUserName;

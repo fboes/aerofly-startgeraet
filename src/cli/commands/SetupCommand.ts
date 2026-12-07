@@ -15,13 +15,13 @@ export class SetupCommand implements ControllerCommand {
     }
 
     static async configure(config: Config): Promise<void> {
-        const mainMcfFilePath = await input({
-            message: "Path to main.mcf file",
-            default: config.mainMcfFilePath ?? "",
+        const mainMcfDirectory = await input({
+            message: "Directory containing main.mcf file",
+            default: config.mainMcfDirectory ?? "",
             required: true,
         });
 
-        config.mainMcfFilePath = mainMcfFilePath;
+        config.mainMcfDirectory = mainMcfDirectory;
 
         const simbriefUserName = await input({
             message: "SimBrief username (for flightplan import)",

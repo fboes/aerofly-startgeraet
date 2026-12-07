@@ -5,9 +5,9 @@ import fs from "node:fs";
 
 /**
  * Will test for known paths the `main.mcf` may be located in.
- * @return a matching `main.mcf` path or `null` if path could not be identified
+ * @return a matching `main.mcf` directory or `null` if the directory could not be identified
  */
-function findMainMcfFilePath(): string | null {
+function findMainMcfDirectory(): string | null {
     return [
         path.join(os.homedir(), "Documents", "Aerofly FS 4"), // (Microsoft Windows)
         path.join(
@@ -54,7 +54,7 @@ export type ConfigData = {
 };
 
 export const CONFIG_DEFAULTS: ConfigData = {
-    mainMcfFilePath: String(process.env.AEROFLY_USER_DIRECTORY ?? "") || findMainMcfFilePath(),
+    mainMcfFilePath: String(process.env.AEROFLY_USER_DIRECTORY ?? "") || findMainMcfDirectory(),
     simBriefUserName: String(process.env.SIMBRIEF_USERNAME ?? ""),
     useSimBriefWeather: 0,
     keepSimBriefTocTod: false,
@@ -86,14 +86,14 @@ export class Config {
     // ----------------------------------------------------------
 
     /**
-     * @returns The file path to the main.mcf file of Aerofly FS 4, which contains the flight plan.
+     * @returns The directory containing the main.mcf file of Aerofly FS 4, which contains the flight plan.
      */
-    get mainMcfFilePath(): string | null {
+    get mainMcfDirectory(): string | null {
         return this.conf.get("mainMcfFilePath");
     }
 
-    set mainMcfFilePath(mainMcfFilePath: string) {
-        this.conf.set("mainMcfFilePath", mainMcfFilePath.trim());
+    set mainMcfDirectory(mainMcfDirectory: string) {
+        this.conf.set("mainMcfFilePath", mainMcfDirectory.trim());
     }
 
     /**
