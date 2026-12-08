@@ -14,18 +14,35 @@
     --fontfamily-secondary:
         Cambria, ui-serif, Georgia, "Times New Roman", Times, serif, "Apple Color Emoji", "Segoe UI Emoji",
         "Segoe UI Symbol";
+
+    /* Named colors */
+    --color-black: light-dark(#363537, #000000);
+    --color-blue: light-dark(#1f6ed6, #3681e4);
+    --color-green: light-dark(#00a000, #00ff00);
+    --color-orange: light-dark(#d97706, #ffa43a);
+    --color-magenta: light-dark(#c02678, #f05aa6);
+    --color-turquoise: light-dark(#0d9488, #35c9be);
+    --color-purple: light-dark(#7045c5, #a78bfa);
+    --color-red: light-dark(#dc4545, #ff7070);
+    --color-gold: light-dark(#a87918, #e9b949);
+    --color-lime: light-dark(#65a30d, #a3d65c);
+    --color-slate: light-dark(#64748b, #94a3b8);
+
+    /* Semantic colors */
+    --color-highlight: var(--color-blue);
+    --color-success: var(--color-green);
+    --color-warning: var(--color-red);
     --color-text: light-dark(black, white);
     --color-background: light-dark(#f7f5f0, #0f1523);
-    --color-highlight: light-dark(#1f6ed6, #3681e4);
     --color-highlight-contra: #ffffff;
-    --color-success: light-dark(#00a000, #00ff00);
+
+    /* Color modifiers */
     --color-darken: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.2));
     --color-darken-2: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.4));
     --color-darken-3: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.5));
     --color-lighten: light-dark(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.3));
     --color-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
-    --color-warning: #e6007a;
-    --color-black: light-dark(#363537, #000000);
+
     --border-standard: 1px solid var(--color-darken);
     --transitionfunction-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -121,7 +138,7 @@ h1 {
             width: 0.5rem;
             height: 0.5rem;
             border-radius: 50%;
-            background-color: var(--color-warning);
+            background-color: var(--color-red);
         }
     }
 }
@@ -141,7 +158,7 @@ a {
     color: inherit;
 
     &:hover {
-        color: var(--color-warning);
+        color: var(--color-red);
     }
 }
 
