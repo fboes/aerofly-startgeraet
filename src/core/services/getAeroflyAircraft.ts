@@ -56,11 +56,11 @@ export function findAeroflyAircraftByTag(tag: string): AeroflyAircraft[] {
  * @param config The configuration object containing the main MCF file path.
  */
 export function addLocalAeroflyAircraft(config: Config): void {
-    if (!config.mainMcfFilePath) {
+    if (!config.mainMcfDirectory) {
         return;
     }
 
-    const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfFilePath, "aircraft"));
+    const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfDirectory, "aircraft"));
 
     if (additionalAircraft.length === 0) {
         return;
