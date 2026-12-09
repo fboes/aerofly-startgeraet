@@ -22,9 +22,10 @@ export class MetarInputWebComponent extends BaseStateSubscriberWebComponent {
     intialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="clipboard"></startgeraet-icon> METAR / TAF</h3>
 <div class="form-group">
-    <label for="metar-input" class="header"><startgeraet-icon icon="clipboard"></startgeraet-icon>&nbsp;METAR / TAF</label>
-    <textarea id="metar-input" rows="4" placeholder="Enter METAR / TAF string here…"></textarea>
+    <label for="metar-input">METAR / TAF</label>
+    <textarea id="metar-input" rows="3" placeholder="Enter METAR / TAF string here…"></textarea>
 </div>
 `;
 

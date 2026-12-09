@@ -6,6 +6,8 @@
     /* 11px - absolute minimum (0.79rem) */
     --fontsize-input: 0.8rem;
     /* 12px (0.85rem) */
+    --fontsize-section: 1.1rem;
+
     --fontweight-normal: 400;
     --fontweight-bold: 600;
     --fontfamily-primary:
@@ -145,7 +147,7 @@ h1 {
 
 h2,
 h3 {
-    font-size: 1.1rem;
+    font-size: var(--fontsize-section);
     margin-block-end: 0.25rem;
     font-weight: var(--fontweight-bold);
 
@@ -198,6 +200,12 @@ sup {
     color: var(--color-highlight);
 }
 
+.section-pill {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+}
+
 /* ----- Structure ---------------------------------------------------------- */
 
 startgeraet-main {
@@ -211,6 +219,20 @@ startgeraet-main {
         padding: 0.5rem;
         border-radius: 0.25rem;
         width: calc(50% - 0.5rem);
+        position: relative;
+    }
+
+    .d-flex-special {
+        > :first-child {
+        width: calc(66% - 0.5rem);
+        }
+        > :last-child {
+        width: calc(33% - 0.5rem);
+        }
+
+        select {
+            max-width: 18em;
+        }
     }
 
     details {
@@ -244,19 +266,6 @@ button {
 label,
 .label {
     font-size: var(--fontsize-small);
-}
-
-label {
-    height: 1.7rem;
-    display: flex;
-    align-items: flex-end;
-    line-height: 1;
-
-    &.header {
-        font-size: 1.1rem;
-        font-weight: var(--fontweight-bold);
-        padding-block-end: 0.25rem;
-    }
 }
 
 button,
@@ -455,7 +464,6 @@ table {
     flex-wrap: wrap;
     align-content: stretch;
     align-items: stretch;
-    flex-grow: 1;
 
     > * {
         flex-grow: 1;
@@ -525,7 +533,7 @@ dialog {
     h2,
     h3,
     .h3 {
-        font-size: 1.1rem;
+        font-size: var(--fontsize-section);
     }
 
     input {

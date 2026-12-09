@@ -18,9 +18,10 @@ export class VisibilityWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="cloud-haze"></startgeraet-icon> Visibility</h3>
 <div class="d-flex">
     <div class="form-group">
-        <label for="visibility-sm" class="header"><startgeraet-icon icon="cloud-haze"></startgeraet-icon>&nbsp;Visibility</label>
+        <label for="visibility-sm">Visibility SM</label>
         <span class="input-group">
             <input id="visibility-sm" type="number" min="0" step="0.25" value="10" />
             <span>SM</span>

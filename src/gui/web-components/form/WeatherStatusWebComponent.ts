@@ -14,9 +14,10 @@ export class WeatherStatusWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="cloud-sun"></startgeraet-icon> Flight category</h3>
 <div class="d-flex">
     <div class="form-group">
-        <label for="flight-category-icao" class="header"><startgeraet-icon icon="cloud-sun"></startgeraet-icon>&nbsp;Flight category</label>
+        <label for="flight-category-icao">Flight category (ICAO)</label>
         <select id="flight-category-icao">
             <option value="VFR">VFR</option>
             <option value="IFR">IFR</option>

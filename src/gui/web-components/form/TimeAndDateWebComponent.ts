@@ -36,7 +36,6 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
       <th>#</th>
       <th>Date</th>
       <th>Time</th>
-      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -44,9 +43,6 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
       <th scope="row">UTC</th>
       <td><input id="date-utc" title="Date (UTC)" type="date" value="2026-01-01" /></td>
       <td><input id="time-utc" title="Time (UTC)" type="time" value="00:00" /></td>
-      <td rowspan="2">
-        <button id="synchronize-time" class="w-100" title="Use current time &amp; date, ${htmlShortcutString(this.shortcutKey)}"><u>N</u>ow</button>
-      </td>
     </tr>
     <tr class="form-group">
       <th scope="row">
@@ -60,7 +56,9 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
     </tr>
   </tbody>
 </table>
-        `;
+
+<button id="synchronize-time" class="section-pill" title="Use current time &amp; date, ${htmlShortcutString(this.shortcutKey)}"><u>N</u>ow</button>
+`;
 
         this.elements = {
             dateUtc: this.querySelector("#date-utc") as HTMLInputElement,

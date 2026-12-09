@@ -39,6 +39,7 @@ import {
 } from "../../mission-generator/MissionGenerator.js";
 import type { MissionGeneratorManifest } from "../../mission-generator/MissionGenerator.type.js";
 import { ammendManifestDescription } from "../../mission-generator/util/recommendedAircraft.js";
+import type { CruiseWebComponentState } from "../web-components/form/CruiseWebComponent.js";
 
 export class AeroflyFlightServiceHandler {
     private readonly service: AeroflyFlightService;
@@ -99,8 +100,12 @@ export class AeroflyFlightServiceHandler {
         });
 
         this.ipcMain.handle("aircraft:set", (event: IpcMainInvokeEvent, aircraft: AircraftWebComponentState) => {
-            this.service.setCruise(aircraft.cruiseAltitude_ft, aircraft.cruiseSpeed_kts);
             this.service.setAircraft(aircraft.aircraftName, aircraft.aircraftPaintscheme);
+            this.sendStateUpdate();
+        });
+
+        this.ipcMain.handle("cruise:set", (event: IpcMainInvokeEvent, aircraft: CruiseWebComponentState) => {
+            this.service.setCruise(aircraft.cruiseAltitude_ft, aircraft.cruiseSpeed_kts);
             this.sendStateUpdate();
         });
 

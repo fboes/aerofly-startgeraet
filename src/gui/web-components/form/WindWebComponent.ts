@@ -20,9 +20,10 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="wind"></startgeraet-icon> Wind</h3>
 <div class="d-flex">
     <div class="form-group">
-        <label for="wind-speed" class="header"><startgeraet-icon icon="wind"></startgeraet-icon>&nbsp;Wind</label>
+        <label for="wind-speed">Wind speed</label>
         <span class="input-group">
             <input id="wind-speed" type="number" min="0" value="5" />
             <span>kts</span>

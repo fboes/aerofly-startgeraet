@@ -1,7 +1,7 @@
 import { AircraftWebComponent } from "../form/AircraftWebComponent.js";
 import { CloudsWebComponent } from "../form/CloudsWebComponent.js";
 import { FlightplanWebComponent } from "../form/FlightplanWebComponent.js";
-//import { FuelPayloadWebComponent } from "../form/FuelPayloadWebComponent.js";
+import { CruiseWebComponent } from "../form/CruiseWebComponent.js";
 import { WeatherStatusWebComponent } from "../form/WeatherStatusWebComponent.js";
 import { TemperatureWebComponent } from "../form/TemperatureWebComponent.js";
 import { TimeAndDateWebComponent } from "../form/TimeAndDateWebComponent.js";
@@ -17,7 +17,7 @@ export class MainWebComponent extends HTMLElement {
 
     private initialize() {
         AircraftWebComponent.registerElement();
-        //FuelPayloadWebComponent.registerElement();
+        CruiseWebComponent.registerElement();
         FlightplanWebComponent.registerElement();
         TimeAndDateWebComponent.registerElement();
         WeatherStatusWebComponent.registerElement();
@@ -33,9 +33,9 @@ export class MainWebComponent extends HTMLElement {
         this.innerHTML = `\
 <details open>
     <summary><h2>Aircraft</h2></summary>
-    <div class="d-flex">
-        <startgeraet-aircraft class="w-100"></startgeraet-aircraft>
-        <!-- <startgeraet-fuel-payload class="w-100"></startgeraet-fuel-payload> -->
+    <div class="d-flex d-flex-special">
+        <startgeraet-aircraft></startgeraet-aircraft>
+        <startgeraet-cruise></startgeraet-cruise>
     </div>
 </details>
 
@@ -43,7 +43,7 @@ export class MainWebComponent extends HTMLElement {
     <summary><h2>Flight plan</h2></summary>
     <div class="d-flex">
         <startgeraet-flightplan></startgeraet-flightplan>
-        <startgeraet-time-and-date class="flex-grow-2"></startgeraet-time-and-date>
+        <startgeraet-time-and-date></startgeraet-time-and-date>
     </div>
 </details>
 
@@ -51,11 +51,11 @@ export class MainWebComponent extends HTMLElement {
     <summary><h2>Weather</h2></summary>
     <div class="d-flex">
         <startgeraet-weather-status></startgeraet-weather-status>
-        <startgeraet-wind class="flex-grow-2"></startgeraet-wind>
+        <startgeraet-wind></startgeraet-wind>
         <startgeraet-temperature></startgeraet-temperature>
         <startgeraet-visibility></startgeraet-visibility>
-        <startgeraet-clouds class="flex-grow-2"></startgeraet-clouds>
-        <startgeraet-metar-input class="flex-grow-2"></startgeraet-metar-input>
+        <startgeraet-clouds></startgeraet-clouds>
+        <startgeraet-metar-input></startgeraet-metar-input>
     </div>
 </details>
 
