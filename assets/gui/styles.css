@@ -227,6 +227,7 @@ startgeraet-main {
         > :first-child {
             width: calc(66% - 0.5rem);
         }
+
         > :last-child {
             width: calc(33% - 0.5rem);
         }
@@ -786,6 +787,27 @@ startgeraet-weather-status {
 
         &.lifr {
             background-color: var(--color-purple);
+        }
+    }
+}
+
+startgeraet-time-and-date {
+    .section-pill startgeraet-icon {
+        background-color: var(--color-black);
+        color: var(--color-white);
+        padding: 0.2em;
+        border-radius: 0.7em;
+
+        &.sun {
+            background-color: var(--color-green);
+        }
+
+        &.sunset {
+            background-color: var(--color-blue);
+        }
+
+        &.moon {
+            background-color: var(--color-black);
         }
     }
 }

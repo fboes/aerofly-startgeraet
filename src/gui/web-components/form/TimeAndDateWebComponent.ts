@@ -36,6 +36,7 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
       <th>#</th>
       <th>Date</th>
       <th>Time</th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
@@ -43,6 +44,7 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
       <th scope="row">UTC</th>
       <td><input id="date-utc" title="Date (UTC)" type="date" value="2026-01-01" /></td>
       <td><input id="time-utc" title="Time (UTC)" type="time" value="00:00" /></td>
+      <td rowspan="2"><button id="synchronize-time" title="Use current time &amp; date, ${htmlShortcutString(this.shortcutKey)}"><u>N</u>ow</button></td>
     </tr>
     <tr class="form-group">
       <th scope="row">
@@ -51,13 +53,14 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
       <td><input id="date-local" title="Date (Local)" type="date" value="2026-01-01" /></td>
       <td>
         <input id="time-local" title="Time (Local)" type="time" value="00:00" />
-        <startgeraet-icon icon="sun" title="Day" id="sun-position"></startgeraet-icon>
       </td>
     </tr>
   </tbody>
 </table>
 
-<button id="synchronize-time" class="section-pill" title="Use current time &amp; date, ${htmlShortcutString(this.shortcutKey)}"><u>N</u>ow</button>
+<span class="section-pill">
+    <startgeraet-icon icon="sun" title="Day" id="sun-position" class="output"></startgeraet-icon>
+</span>
 `;
 
         this.elements = {
@@ -105,10 +108,10 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
             this.elements.timeLocal.value = state.dateTime.local.time;
 
             // Sun Position
+            const sunPosition = this.convertSunPositionToIcon(state.dateTime.local.sunPosition);
             this.elements.sunPosition.title = state.dateTime.local.sunPosition;
-            this.elements.sunPosition.icon = this.convertSunPositionToIcon(state.dateTime.local.sunPosition);
-            this.elements.sunPosition.classList.toggle("has-warning", state.dateTime.local.sunPosition === "Twilight");
-            this.elements.sunPosition.classList.toggle("has-info", state.dateTime.local.sunPosition === "Night");
+            this.elements.sunPosition.icon = sunPosition;
+            this.elements.sunPosition.classList = `output ${sunPosition.toLowerCase()}`;
 
             this.checkWarning();
         });
