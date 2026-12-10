@@ -33,8 +33,8 @@ export class MainWebComponent extends HTMLElement {
         this.innerHTML = `\
 <details open>
     <summary><h2>Aircraft</h2></summary>
-    <div class="d-flex d-flex-special">
-        <startgeraet-aircraft></startgeraet-aircraft>
+    <div class="d-flex">
+        <startgeraet-aircraft class="flex-grow-2"></startgeraet-aircraft>
         <startgeraet-cruise></startgeraet-cruise>
     </div>
 </details>

@@ -26,7 +26,7 @@ export class CruiseWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
-<h3><startgeraet-icon icon="airplane"></startgeraet-icon> Cruise settings</h3>
+<h3><startgeraet-icon icon="globe"></startgeraet-icon> Cruise settings</h3>
 <div class="d-flex">
     <div class="form-group">
         <label for="aircraft-cruise-speed">Cruise speed</label>

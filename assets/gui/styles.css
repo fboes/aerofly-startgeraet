@@ -209,7 +209,7 @@ sup {
 
 /* ----- Structure ---------------------------------------------------------- */
 
-startgeraet-main {
+[aria-role="main"] {
     padding-block: 0;
     padding-inline: 1rem;
     display: block;
@@ -219,21 +219,11 @@ startgeraet-main {
         border: var(--border-standard);
         padding: 0.5rem;
         border-radius: 0.25rem;
-        width: calc(50% - 0.5rem);
+        flex: 1 20rem;
         position: relative;
-    }
 
-    .d-flex-special {
-        > :first-child {
-            width: calc(66% - 0.5rem);
-        }
-
-        > :last-child {
-            width: calc(33% - 0.5rem);
-        }
-
-        select {
-            max-width: 18em;
+        &.flex-grow-2 {
+            flex: 2 32rem;
         }
     }
 
@@ -470,14 +460,6 @@ table {
     > * {
         flex-grow: 1;
     }
-
-    > .flex-grow-2 {
-        flex-grow: 2;
-    }
-
-    > .flex-grow-3 {
-        flex-grow: 3;
-    }
 }
 
 .input-group,
@@ -559,6 +541,14 @@ dialog {
     }
 }
 
+.has-pressed-modifier {
+    u {
+        color: var(--color-warning);
+    }
+}
+
+/* ----- Components---------------------------------------------------------- */
+
 startgeraet-notification {
     position: fixed;
     inset-block-end: 0;
@@ -636,12 +626,6 @@ startgeraet-icon {
         svg {
             stroke-width: 2;
         }
-    }
-}
-
-.has-pressed-modifier {
-    u {
-        color: var(--color-warning);
     }
 }
 
@@ -809,5 +793,11 @@ startgeraet-time-and-date {
         &.moon {
             background-color: var(--color-black);
         }
+    }
+}
+
+startgeraet-aircraft {
+    .form-group {
+        max-width: calc(50% - 1rem);
     }
 }

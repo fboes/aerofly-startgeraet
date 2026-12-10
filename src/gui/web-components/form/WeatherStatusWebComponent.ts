@@ -38,9 +38,8 @@ export class WeatherStatusWebComponent extends BaseStateSubscriberWebComponent {
             this.elements.flightCategoryUs.classList = state.flightCategory.us.toLowerCase();
 
             this.elements.flightCategoryIcao.innerText = state.flightCategory.icao;
-            this.elements.flightCategoryIcao.title = isMixed
-                ? `ICAO flight category: `
-                : `Flight category: ` + state.flightCategory.icao;
+            this.elements.flightCategoryIcao.title =
+                (isMixed ? `ICAO flight category: ` : `Flight category: `) + state.flightCategory.icao;
             this.elements.flightCategoryIcao.classList = state.flightCategory.icao.toLowerCase();
         });
     }
