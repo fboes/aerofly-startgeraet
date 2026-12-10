@@ -18,6 +18,7 @@
         "Segoe UI Symbol";
 
     /* Named colors */
+    --color-white: #ffffff;
     --color-black: light-dark(#363537, #000000);
     --color-blue: light-dark(#1f6ed6, #3681e4);
     --color-green: light-dark(#00a000, #00ff00);
@@ -224,10 +225,10 @@ startgeraet-main {
 
     .d-flex-special {
         > :first-child {
-        width: calc(66% - 0.5rem);
+            width: calc(66% - 0.5rem);
         }
         > :last-child {
-        width: calc(33% - 0.5rem);
+            width: calc(33% - 0.5rem);
         }
 
         select {
@@ -756,6 +757,35 @@ startgeraet-flight-briefing {
             tr:nth-child(4n - 3) {
                 background: var(--color-lighten);
             }
+        }
+    }
+}
+
+startgeraet-weather-status {
+    output {
+        font-size: var(--fontsize-input);
+        color: var(--color-white);
+        display: inline-block;
+        background-color: var(--color-black);
+        border: var(--border-standard);
+        border-radius: 0.7em;
+        padding: 0.2em 0.5em;
+        line-height: 1;
+
+        &.ifr {
+            background-color: var(--color-red);
+        }
+
+        &.vfr {
+            background-color: var(--color-green);
+        }
+
+        &.mvfr {
+            background-color: var(--color-blue);
+        }
+
+        &.lifr {
+            background-color: var(--color-purple);
         }
     }
 }

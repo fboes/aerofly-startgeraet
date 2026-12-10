@@ -2,6 +2,7 @@ import { sendToMain } from "../../renderer/sendToMain.js";
 import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebComponent.base.js";
 import { registerElement } from "../../renderer/registerElement.js";
 import { UNIT_METER_PER_SM } from "../../../core/util/units.js";
+import { WeatherStatusWebComponent } from "./WeatherStatusWebComponent.js";
 
 export type VisibilityWebComponentState = {
     visibilityMeters: number;
@@ -16,6 +17,8 @@ export class VisibilityWebComponent extends BaseStateSubscriberWebComponent {
     };
 
     private initialize() {
+        WeatherStatusWebComponent.registerElement();
+
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
 <h3><startgeraet-icon icon="cloud-haze"></startgeraet-icon> Visibility</h3>
@@ -35,7 +38,9 @@ export class VisibilityWebComponent extends BaseStateSubscriberWebComponent {
         </span>
     </div>
 </div>
-        `;
+
+<startgeraet-weather-status class="section-pill"></startgeraet-weather-status>
+`;
         this.elements = {
             visibilitySm: this.querySelector("#visibility-sm") as HTMLInputElement,
             visibilityMeters: this.querySelector("#visibility-meters") as HTMLInputElement,

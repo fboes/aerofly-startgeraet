@@ -50,12 +50,10 @@ export class MainWebComponent extends HTMLElement {
 <details open>
     <summary><h2>Weather</h2></summary>
     <div class="d-flex">
-        <startgeraet-weather-status></startgeraet-weather-status>
         <startgeraet-wind></startgeraet-wind>
         <startgeraet-temperature></startgeraet-temperature>
         <startgeraet-visibility></startgeraet-visibility>
         <startgeraet-clouds></startgeraet-clouds>
-        <startgeraet-metar-input></startgeraet-metar-input>
     </div>
 </details>
 
