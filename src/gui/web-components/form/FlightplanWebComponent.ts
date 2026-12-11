@@ -244,7 +244,7 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
     }
 
     private getWarnIconTitle(warnClass: FlightPlanWarnIconClass, maxFuelKg: number): string {
-        const maxFuelTitle = `max ${this.fuelFormat(maxFuelKg)} kg`;
+        const maxFuelTitle = `max ${this.fuelFormat(maxFuelKg)}`;
         switch (warnClass) {
             case "inactive":
                 return `Fuel data not available for this aircraft`;

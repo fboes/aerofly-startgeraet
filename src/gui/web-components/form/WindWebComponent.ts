@@ -47,7 +47,7 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
 </div>
 
 <span class="section-pill">
-    <output></output>
+    <output title="Beaufort scale"></output>
 </span>
         `;
 
@@ -86,7 +86,6 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
 
             const beaufort = this.knotsToBeaufort(state.aeroflyFlight.wind.speed_kts);
             this.elements.windPill.innerText = beaufort.beaufort.toString();
-            this.elements.windPill.title = beaufort.severity;
             this.elements.windPill.classList = beaufort.severity.toLowerCase();
         });
 

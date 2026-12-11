@@ -84,9 +84,7 @@ export class VisibilityWebComponent extends BaseStateSubscriberWebComponent {
 
     private setMetersFromSm = () => {
         this.elements.visibilityMeters.valueAsNumber =
-            this.elements.visibilitySm.valueAsNumber === 10
-                ? 9999
-                : Math.round((this.elements.visibilitySm.valueAsNumber * UNIT_METER_PER_SM) / 100) * 100;
+            Math.round((this.elements.visibilitySm.valueAsNumber * UNIT_METER_PER_SM) / 100) * 100;
     };
 
     private setSmFromMeters = () => {
