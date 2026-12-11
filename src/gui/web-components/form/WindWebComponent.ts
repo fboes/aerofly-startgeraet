@@ -15,6 +15,7 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         windSpeed: HTMLInputElement;
         windGust: HTMLInputElement;
         windDirection: HTMLInputElement;
+        windPill: HTMLOutputElement;
     };
 
     private initialize() {
@@ -44,12 +45,17 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         </span>
     </div>
 </div>
+
+<span class="section-pill">
+    <output></output>
+</span>
         `;
 
         this.elements = {
             windSpeed: this.querySelector("#wind-speed") as HTMLInputElement,
             windGust: this.querySelector("#wind-gust") as HTMLInputElement,
             windDirection: this.querySelector("#wind-direction") as HTMLInputElement,
+            windPill: this.querySelector(".section-pill output") as HTMLOutputElement,
         };
     }
 
@@ -77,6 +83,11 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
                 state.aeroflyFlight.wind.gust_kts !== 0 &&
                     state.aeroflyFlight.wind.gust_kts < state.aeroflyFlight.wind.speed_kts,
             );
+
+            const beaufort = this.knotsToBeaufort(state.aeroflyFlight.wind.speed_kts);
+            this.elements.windPill.innerText = beaufort.beaufort.toString();
+            this.elements.windPill.title = beaufort.severity;
+            this.elements.windPill.classList = beaufort.severity.toLowerCase();
         });
 
         this.addEventListener("input", this.handleChange);
@@ -91,6 +102,33 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         this.elements.windDirection.valueAsNumber = (this.elements.windDirection.valueAsNumber + 360) % 360;
         sendToMain("wind:set", this.state);
     };
+
+    private knotsToBeaufort(knots: number): { beaufort: number; severity: string } {
+        const beaufort =
+            [1, 3, 6, 10, 16, 21, 27, 33, 40, 47, 55, 63].findIndex((limit) => knots <= limit) + 1 ||
+            (knots < 1 ? 0 : 12);
+        const severity = this.beaufortToSeverity(beaufort);
+
+        return { severity, beaufort };
+    }
+
+    private beaufortToSeverity(beaufort: number): string {
+        switch (beaufort) {
+            case 6:
+            case 7:
+                return "Strong";
+            case 8:
+            case 9:
+                return "Gale";
+            case 10:
+            case 11:
+                return "Storm";
+            case 12:
+                return "Hurricane";
+        }
+
+        return "Light";
+    }
 
     static registerElement() {
         registerElement("startgeraet-wind", WindWebComponent);

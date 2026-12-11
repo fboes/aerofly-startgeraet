@@ -15,6 +15,8 @@ export type FlightplanWebComponentState = {
 
 type FlightplanWebComponentAirport = AeroflyAirportCoordinatesObject & { nameUppercase: string };
 
+type FlightPlanWarnIconClass = "inactive" | "out-of-range" | "critical-range" | "in-range";
+
 export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
     private isInitialized = false;
 
@@ -217,19 +219,42 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
         return minFuelKg;
     }
 
-    private checkRangeWarning(state: AppState, minFuelKg: number | null) {
-        const hasEnoughFuel = minFuelKg === null || minFuelKg <= (state.aircraftData?.maximumFuelMassKg ?? 0);
+    private checkRangeWarning(state: AppState, requiredFuelKg: number | null) {
+        const maxFuelKg = state.aircraftData?.maximumFuelMassKg ?? 0;
+        const warnIconClass = this.getWarnIconClass(requiredFuelKg, maxFuelKg);
 
-        const maxFuelTitle = `max ${this.fuelFormat(state.aircraftData?.maximumFuelMassKg ?? 0)} kg`;
+        this.elements.warnIcon.classList = warnIconClass;
+        this.elements.warnIcon.title = this.getWarnIconTitle(warnIconClass, maxFuelKg);
+    }
 
-        this.elements.warnIcon.title =
-            minFuelKg === null
-                ? `Fuel data not available for this aircraft`
-                : hasEnoughFuel
-                  ? `Enough fuel capacity for non-stop flight (${maxFuelTitle})`
-                  : `Not enough fuel capacity for non-stop flight (${maxFuelTitle})`;
-        this.elements.warnIcon.classList =
-            minFuelKg === null ? `inactive` : hasEnoughFuel ? `in-range` : `out-of-range`;
+    private getWarnIconClass(requiredFuelKg: number | null, maxFuelKg: number): FlightPlanWarnIconClass {
+        if (!requiredFuelKg) {
+            return "inactive";
+        }
+
+        if (requiredFuelKg >= maxFuelKg) {
+            return "out-of-range";
+        }
+
+        if (requiredFuelKg >= maxFuelKg * 0.85) {
+            return "critical-range";
+        }
+
+        return "in-range";
+    }
+
+    private getWarnIconTitle(warnClass: FlightPlanWarnIconClass, maxFuelKg: number): string {
+        const maxFuelTitle = `max ${this.fuelFormat(maxFuelKg)} kg`;
+        switch (warnClass) {
+            case "inactive":
+                return `Fuel data not available for this aircraft`;
+            case "out-of-range":
+                return `Not enough fuel capacity for non-stop flight (${maxFuelTitle})`;
+            case "critical-range":
+                return `Critical fuel capacity for non-stop flight (${maxFuelTitle})`;
+            default:
+                return `Enough fuel capacity for non-stop flight (${maxFuelTitle})`;
+        }
     }
 
     private getElements(isOrigin = false) {

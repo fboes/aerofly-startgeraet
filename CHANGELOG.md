@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Major GUI update
+
 ## [2.8.4] - 2026-12-06
 
 - Improved styling of checkboxes

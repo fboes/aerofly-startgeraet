@@ -49,7 +49,7 @@ export class MainWebComponent extends HTMLElement {
 
 <details open>
     <summary><h2>Weather</h2></summary>
-    <div class="d-flex">
+    <div class="d-col">
         <startgeraet-wind></startgeraet-wind>
         <startgeraet-temperature></startgeraet-temperature>
         <startgeraet-visibility></startgeraet-visibility>
@@ -59,9 +59,7 @@ export class MainWebComponent extends HTMLElement {
 
 <details open>
     <summary><h2>Import / export</h2></summary>
-    <div class="d-flex">
-        <startgeraet-import-export></startgeraet-import-export>
-    </div>
+    <startgeraet-import-export></startgeraet-import-export>
 </details>
         `;
     }
