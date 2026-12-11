@@ -29,7 +29,7 @@ export class FuelPayloadWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
-<h3><startgeraet-icon icon="fuel-pump"></startgeraet-icon>&nbsp;Fuel / payload</h3>
+<h3><startgeraet-icon icon="fuel-pump"></startgeraet-icon> Fuel / payload</h3>
 <div class="d-flex">
     <div class="form-group">
         <label for="fuelloadsetting-fuelmass">Fuel <span></span></label>

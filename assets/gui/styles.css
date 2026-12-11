@@ -205,6 +205,25 @@ sup {
     position: absolute;
     inset-block-start: 0.5rem;
     inset-inline-end: 0.5rem;
+    text-align: center;
+
+    output {
+        font-size: var(--fontsize-input);
+        color: var(--color-white);
+        display: inline-block;
+        background-color: var(--color-black);
+        border: var(--border-standard);
+        border-radius: 0.7em;
+        padding: 0.2em 0.5em;
+        line-height: 1;
+    }
+
+    startgeraet-icon {
+        background-color: var(--color-black);
+        color: var(--color-white);
+        padding: 0.2em;
+        border-radius: 0.7em;
+    }
 }
 
 /* ----- Structure ---------------------------------------------------------- */
@@ -748,15 +767,6 @@ startgeraet-flight-briefing {
 
 startgeraet-weather-status {
     output {
-        font-size: var(--fontsize-input);
-        color: var(--color-white);
-        display: inline-block;
-        background-color: var(--color-black);
-        border: var(--border-standard);
-        border-radius: 0.7em;
-        padding: 0.2em 0.5em;
-        line-height: 1;
-
         &.ifr {
             background-color: var(--color-red);
         }
@@ -777,11 +787,6 @@ startgeraet-weather-status {
 
 startgeraet-time-and-date {
     .section-pill startgeraet-icon {
-        background-color: var(--color-black);
-        color: var(--color-white);
-        padding: 0.2em;
-        border-radius: 0.7em;
-
         &.sun {
             background-color: var(--color-green);
         }
@@ -792,6 +797,22 @@ startgeraet-time-and-date {
 
         &.moon {
             background-color: var(--color-black);
+        }
+    }
+}
+
+startgeraet-flightplan {
+    .section-pill startgeraet-icon {
+        &.inactive {
+            background-color: var(--color-darken);
+        }
+
+        &.in-range {
+            background-color: var(--color-green);
+        }
+
+        &.out-of-range {
+            background-color: var(--color-red);
         }
     }
 }
