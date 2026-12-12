@@ -84,9 +84,9 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
                     state.aeroflyFlight.wind.gust_kts < state.aeroflyFlight.wind.speed_kts,
             );
 
-            const beaufort = this.knotsToBeaufort(state.aeroflyFlight.wind.speed_kts);
-            this.elements.windPill.innerText = beaufort.beaufort.toString();
-            this.elements.windPill.classList = beaufort.severity.toLowerCase();
+            const severity = this.windServerity(state.aeroflyFlight.wind.speed_kts);
+            this.elements.windPill.innerText = severity;
+            this.elements.windPill.classList = severity.toLowerCase();
         });
 
         this.addEventListener("input", this.handleChange);
@@ -102,31 +102,24 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         sendToMain("wind:set", this.state);
     };
 
-    private knotsToBeaufort(knots: number): { beaufort: number; severity: string } {
-        const beaufort =
-            [1, 3, 6, 10, 16, 21, 27, 33, 40, 47, 55, 63].findIndex((limit) => knots <= limit) + 1 ||
-            (knots < 1 ? 0 : 12);
-        const severity = this.beaufortToSeverity(beaufort);
-
-        return { severity, beaufort };
-    }
-
-    private beaufortToSeverity(beaufort: number): string {
-        switch (beaufort) {
-            case 6:
-            case 7:
-                return "Strong";
-            case 8:
-            case 9:
-                return "Gale";
-            case 10:
-            case 11:
-                return "Storm";
-            case 12:
-                return "Hurricane";
+    private windServerity(windSpeedKnots: number): string {
+        if (windSpeedKnots < 22) {
+            return "Light";
         }
 
-        return "Light";
+        if (windSpeedKnots < 34) {
+            return "Strong";
+        }
+
+        if (windSpeedKnots < 48) {
+            return "Gale";
+        }
+
+        if (windSpeedKnots < 64) {
+            return "Storm";
+        }
+
+        return "Hurrican";
     }
 
     static registerElement() {
