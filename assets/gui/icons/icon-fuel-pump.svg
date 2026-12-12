@@ -5,7 +5,7 @@
    version="1.1"
    viewBox="0 0 16 16"
    id="svg1"
-   sodipodi:docname="fuel-pump.svg"
+   sodipodi:docname="icon-fuel-pump.svg"
    inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
@@ -29,7 +29,7 @@
      inkscape:window-width="1968"
      inkscape:window-height="1186"
      inkscape:window-x="0"
-     inkscape:window-y="25"
+     inkscape:window-y="30"
      inkscape:window-maximized="0"
      inkscape:current-layer="svg1">
     <inkscape:grid
@@ -49,21 +49,21 @@
   </sodipodi:namedview>
   <path
      style="fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
-     d="m 4.5,14.5 h 7 v -11 l -1,-1 h -5 l -1,1 z"
+     d="m 3.5,14.5 h 7 v -11 l -1,-1 h -5 l -1,1 z"
      id="path1" />
   <path
      style="fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
-     d="m 6.5,4.5 v 2 h 3 v -2 z"
+     d="m 5.5,4.5 v 2 h 3 v -2 z"
      id="path2"
      sodipodi:nodetypes="ccccc" />
   <path
      style="fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
-     d="m 11.5,4.5 1.519231,1.5192308 c 0.381152,1.0034374 0.533662,1.0709172 0,2 0,4.5755262 -0.760609,5.1579512 -1.519231,5.4807692"
+     d="m 10.5,4.5 1.519231,1.5192308 c 0.381152,1.0034374 0.533662,1.0709172 0,2 0,4.5755262 -0.760609,5.1579512 -1.519231,5.4807692"
      id="path3"
      sodipodi:nodetypes="cccc" />
   <path
      style="fill:none;stroke:#000000;stroke-linecap:round;stroke-linejoin:round"
-     d="m 13.019231,8.0192308 c -1.051282,-0.6666667 -1.051282,-1.3333334 0,-2"
+     d="m 12.019231,8.0192308 c -1.051282,-0.6666667 -1.051282,-1.3333334 0,-2"
      id="path4"
      sodipodi:nodetypes="cc" />
 </svg>

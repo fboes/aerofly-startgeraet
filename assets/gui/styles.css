@@ -6,6 +6,8 @@
     /* 11px - absolute minimum (0.79rem) */
     --fontsize-input: 0.8rem;
     /* 12px (0.85rem) */
+    --fontsize-section: 1.1rem;
+
     --fontweight-normal: 400;
     --fontweight-bold: 600;
     --fontfamily-primary:
@@ -14,18 +16,36 @@
     --fontfamily-secondary:
         Cambria, ui-serif, Georgia, "Times New Roman", Times, serif, "Apple Color Emoji", "Segoe UI Emoji",
         "Segoe UI Symbol";
-    --color-text: light-dark(black, white);
+
+    /* Named colors */
+    --color-white: light-dark(#ffffff, #f0f5f7);
+    --color-black: light-dark(#363537, #000000);
+    --color-blue: light-dark(#1f6ed6, #3681e4);
+    --color-green: light-dark(#00a000, #00ff00);
+    --color-orange: light-dark(#d97706, #ffa43a);
+    --color-magenta: light-dark(#c02678, #f05aa6);
+    --color-turquoise: light-dark(#0d9488, #35c9be);
+    --color-purple: light-dark(#7045c5, #a78bfa);
+    --color-red: light-dark(#dc4545, #ff7070);
+    --color-gold: light-dark(#a87918, #e9b949);
+    --color-lime: light-dark(#65a30d, #a3d65c);
+    --color-slate: light-dark(#64748b, #94a3b8);
+
+    /* Semantic colors */
+    --color-highlight: var(--color-blue);
+    --color-success: var(--color-green);
+    --color-warning: var(--color-red);
+    --color-text: light-dark(black, #f0f5f7);
     --color-background: light-dark(#f7f5f0, #0f1523);
-    --color-highlight: light-dark(#1f6ed6, #3681e4);
     --color-highlight-contra: #ffffff;
-    --color-success: light-dark(#00a000, #00ff00);
+
+    /* Color modifiers */
     --color-darken: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.2));
     --color-darken-2: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.4));
     --color-darken-3: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.5));
     --color-lighten: light-dark(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.3));
     --color-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
-    --color-warning: #e6007a;
-    --color-black: light-dark(#363537, #000000);
+
     --border-standard: 1px solid var(--color-darken);
     --transitionfunction-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
@@ -121,14 +141,14 @@ h1 {
             width: 0.5rem;
             height: 0.5rem;
             border-radius: 50%;
-            background-color: var(--color-warning);
+            background-color: var(--color-red);
         }
     }
 }
 
 h2,
 h3 {
-    font-size: 1.1rem;
+    font-size: var(--fontsize-section);
     margin-block-end: 0.25rem;
     font-weight: var(--fontweight-bold);
 
@@ -141,7 +161,7 @@ a {
     color: inherit;
 
     &:hover {
-        color: var(--color-warning);
+        color: var(--color-red);
     }
 }
 
@@ -173,6 +193,12 @@ sup {
     padding-block-start: 1rem;
 }
 
+.vr {
+    display: inline-block;
+    color: var(--color-darken);
+    margin-inline: 0.5rem;
+}
+
 .has-warning {
     color: var(--color-warning);
 }
@@ -181,19 +207,57 @@ sup {
     color: var(--color-highlight);
 }
 
+.section-pill {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    text-align: center;
+
+    output {
+        font-size: var(--fontsize-input);
+        color: var(--color-white);
+        display: inline-block;
+        background-color: var(--color-black);
+        border: var(--border-standard);
+        border-radius: 0.7em;
+        padding: 0.2em 0.5em;
+        line-height: 1;
+    }
+
+    startgeraet-icon {
+        background-color: var(--color-black);
+        color: var(--color-white);
+        padding: 0.2em;
+        border-radius: 0.7em;
+    }
+}
+
 /* ----- Structure ---------------------------------------------------------- */
 
-startgeraet-main {
+[aria-role="main"] {
     padding-block: 0;
     padding-inline: 1rem;
     display: block;
 
     [aria-role="region"] {
+        display: block;
         background-color: var(--color-lighten);
         border: var(--border-standard);
         padding: 0.5rem;
         border-radius: 0.25rem;
-        width: calc(50% - 0.5rem);
+        position: relative;
+
+        .d-flex > & {
+            flex: 1 20rem;
+
+            &.flex-grow-2 {
+                flex: 2 32rem;
+            }
+
+            @media screen and (max-width: 43rem) {
+                flex: 1 100%;
+            }
+        }
     }
 
     details {
@@ -227,19 +291,6 @@ button {
 label,
 .label {
     font-size: var(--fontsize-small);
-}
-
-label {
-    height: 1.7rem;
-    display: flex;
-    align-items: flex-end;
-    line-height: 1;
-
-    &.header {
-        font-size: 1.1rem;
-        font-weight: var(--fontweight-bold);
-        padding-block-end: 0.25rem;
-    }
 }
 
 button,
@@ -438,18 +489,19 @@ table {
     flex-wrap: wrap;
     align-content: stretch;
     align-items: stretch;
-    flex-grow: 1;
 
     > * {
         flex-grow: 1;
     }
+}
 
-    > .flex-grow-2 {
-        flex-grow: 2;
-    }
+.d-col {
+    columns: 20rem 3;
+    column-gap: 1rem;
 
-    > .flex-grow-3 {
-        flex-grow: 3;
+    > * {
+        break-inside: avoid;
+        margin-bottom: 1rem;
     }
 }
 
@@ -463,11 +515,7 @@ span.d-flex,
     gap: 0.5rem;
 }
 
-@media screen and (max-width: 43rem) {
-    .d-flex > [aria-role="region"] {
-        width: 100%;
-    }
-}
+/* ----- Bootstrap formatting ----------------------------------------------- */
 
 .w-100 {
     width: 100%;
@@ -508,7 +556,7 @@ dialog {
     h2,
     h3,
     .h3 {
-        font-size: 1.1rem;
+        font-size: var(--fontsize-section);
     }
 
     input {
@@ -531,6 +579,14 @@ dialog {
         inset-inline-start: auto;
     }
 }
+
+.has-pressed-modifier {
+    u {
+        color: var(--color-warning);
+    }
+}
+
+/* ----- Components---------------------------------------------------------- */
 
 startgeraet-notification {
     position: fixed;
@@ -609,12 +665,6 @@ startgeraet-icon {
         svg {
             stroke-width: 2;
         }
-    }
-}
-
-.has-pressed-modifier {
-    u {
-        color: var(--color-warning);
     }
 }
 
@@ -732,5 +782,99 @@ startgeraet-flight-briefing {
                 background: var(--color-lighten);
             }
         }
+    }
+}
+
+startgeraet-weather-status {
+    output {
+        &.vfr {
+            background-color: var(--color-green);
+        }
+
+        &.mvfr {
+            background-color: var(--color-blue);
+        }
+
+        &.ifr {
+            background-color: var(--color-red);
+        }
+
+        &.lifr {
+            background-color: var(--color-purple);
+        }
+    }
+}
+
+startgeraet-wind {
+    output {
+        &.light {
+            background-color: var(--color-green);
+        }
+
+        &.strong {
+            background-color: var(--color-blue);
+        }
+
+        &.gale {
+            background-color: var(--color-orange);
+        }
+
+        &.storm {
+            background-color: var(--color-red);
+        }
+
+        &.hurricane {
+            background-color: var(--color-purple);
+        }
+    }
+}
+
+startgeraet-time-and-date {
+    .section-pill startgeraet-icon {
+        &.sun {
+            background-color: var(--color-green);
+        }
+
+        &.sunset {
+            background-color: var(--color-blue);
+        }
+
+        &.moon {
+            background-color: var(--color-black);
+        }
+    }
+}
+
+startgeraet-flightplan {
+    .section-pill startgeraet-icon {
+        &.inactive {
+            background-color: var(--color-darken);
+        }
+
+        &.in-range {
+            background-color: var(--color-green);
+        }
+
+        &.critical-range {
+            background-color: var(--color-orange);
+        }
+
+        &.out-of-range {
+            background-color: var(--color-red);
+        }
+    }
+}
+
+startgeraet-aircraft {
+    .form-group {
+        max-width: calc(50% - 1rem);
+    }
+}
+
+startgeraet-settings {
+    text-align: start;
+
+    .form-group {
+        margin-block-start: 1rem;
     }
 }

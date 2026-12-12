@@ -17,9 +17,10 @@ export class TemperatureWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="thermometer-half"></startgeraet-icon> Temperature</h3>
 <div class="d-flex">
     <div class="form-group">
-        <label for="temperature-celsius" class="header"><startgeraet-icon icon="thermometer-half"></startgeraet-icon>&nbsp;Temperature</label>
+        <label for="temperature-celsius">Temperature °C</label>
         <span class="input-group">
             <input id="temperature-celsius" type="number" value="14" />
             <span>°C</span>

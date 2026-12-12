@@ -41,10 +41,10 @@ export class CloudsWebComponent extends BaseStateSubscriberWebComponent {
     </td>
     <td class="form-group">
         <select id="clouds-${i}-coverage" title="Cloud coverage">
-            <option value="0">0/8 - Clear</option>
+            <option selected>0/8 - Clear</option>
             <option>1/8 - Few</option>
             <option>2/8 - Few</option>
-            <option selected>3/8 - Scattered</option>
+            <option>3/8 - Scattered</option>
             <option>4/8 - Scattered</option>
             <option>5/8 - Broken</option>
             <option>6/8 - Broken</option>

@@ -6,6 +6,7 @@ import { dispatchNotificationEvent, type NotificationEventPayload } from "../../
 import type { AppState } from "../../renderer/AppState.js";
 import { numberFormat } from "../util/numberFormat.js";
 import { htmlOptions } from "../../../core/formatter/html.js";
+import type { IconWebComponent } from "../util/IconWebComponent.js";
 
 export type FlightplanWebComponentState = {
     origin: string;
@@ -14,17 +15,22 @@ export type FlightplanWebComponentState = {
 
 type FlightplanWebComponentAirport = AeroflyAirportCoordinatesObject & { nameUppercase: string };
 
+type FlightPlanWarnIconClass = "inactive" | "out-of-range" | "critical-range" | "in-range";
+
 export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
     private isInitialized = false;
 
     private elements!: {
         flightplanOrigin: HTMLInputElement;
         flightplanOriginList: HTMLDataListElement;
+        flightplanOriginName: HTMLOutputElement;
         flightplanDestination: HTMLInputElement;
         flightplanDestinationList: HTMLDataListElement;
+        flightplanDestinationName: HTMLOutputElement;
         flightplanDistance: HTMLOutputElement;
         flightplanTime: HTMLOutputElement;
         flightplanFuel: HTMLOutputElement;
+        warnIcon: IconWebComponent;
     };
 
     private airportList: FlightplanWebComponentAirport[] = [];
@@ -39,16 +45,16 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
-<h3><startgeraet-icon icon="clipboard-check"></startgeraet-icon>&nbsp;Flight plan</h3>
-<section class="d-flex">
+<h3><startgeraet-icon icon="clipboard-check"></startgeraet-icon>Flight plan</h3>
 
-<table>
-  <thead>
+<table class="w-100">
+  <!--thead>
     <tr>
       <th>#</th>
-      <th>Waypoint</th>
+      <th>ICAO</th>
+      <th>Airport name</th>
     </tr>
-  </thead>
+  </thead-->
   <tbody>
     <tr class="form-group">
       <th scope="row">From</th>
@@ -56,50 +62,49 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
         <input id="flightplan-origin" class="icao" list="flightplan-origin-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" />
         <datalist id="flightplan-origin-list"></datalist>
       </td>
+      <td>
+        <output id="flightplan-origin-name">Unknown</output>
+      </td>
     </tr>
+
+    <tr>
+      <th></th>
+      <td colspan="3">
+        <strong>▸</strong> &nbsp;
+        <output id="flightplan-distance">0NM</output> <span class="vr">|</span>
+        <output id="flightplan-time">Unknown</output> <span class="vr">|</span>
+        Fuel: <output id="flightplan-fuel">N/A</output>
+      </td>
+    </tr>
+
     <tr class="form-group">
       <th scope="row">To</th>
       <td>
         <input id="flightplan-destination" class="icao" list="flightplan-destination-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" />
         <datalist id="flightplan-destination-list"></datalist>
      </td>
-    </tr>
-  </tbody>
-</table>
-
-<table>
-  <thead>
-    <tr>
-      <th>Distance</th>
-      <th>Flight time</th>
-      <th>Min. fuel</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="2">
-        <output id="flightplan-distance">0NM</output>
-      </td>
-      <td rowspan="2">
-        <output id="flightplan-time">Unknown</output>
-      </td>
-      <td rowspan="2" class="form-group">
-        <output id="flightplan-fuel">N/A</output>
+     <td>
+        <output id="flightplan-destination-name">Unknown</output>
       </td>
     </tr>
   </tbody>
 </table>
 
-</section>
+<span class="section-pill">
+  <startgeraet-icon icon="fuel-pump"></startgeraet-icon>
+</span>
 `;
         this.elements = {
             flightplanOrigin: this.querySelector("#flightplan-origin") as HTMLInputElement,
             flightplanOriginList: this.querySelector("#flightplan-origin-list") as HTMLDataListElement,
+            flightplanOriginName: this.querySelector("#flightplan-origin-name") as HTMLOutputElement,
             flightplanDestination: this.querySelector("#flightplan-destination") as HTMLInputElement,
             flightplanDestinationList: this.querySelector("#flightplan-destination-list") as HTMLDataListElement,
+            flightplanDestinationName: this.querySelector("#flightplan-destination-name") as HTMLOutputElement,
             flightplanDistance: this.querySelector("#flightplan-distance") as HTMLOutputElement,
             flightplanTime: this.querySelector("#flightplan-time") as HTMLOutputElement,
             flightplanFuel: this.querySelector("#flightplan-fuel") as HTMLOutputElement,
+            warnIcon: this.querySelector("startgeraet-icon[icon='fuel-pump']") as IconWebComponent,
         };
     }
 
@@ -112,8 +117,10 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
         this.subscribeToStateUpdates((state) => {
             this.elements.flightplanOrigin.value = state.route.departureAirportCode;
             this.elements.flightplanOrigin.classList.remove("input-warning");
+            this.elements.flightplanOriginName.textContent = state.route.departureAirport;
             this.elements.flightplanDestination.value = state.route.destinationAirportCode;
             this.elements.flightplanDestination.classList.remove("input-warning");
+            this.elements.flightplanDestinationName.textContent = state.route.destinationAirport;
 
             this.elements.flightplanDistance.textContent = `${numberFormat(state.route.distance_nm)} NM`;
 
@@ -123,14 +130,9 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
                     : `${state.route.flightTime.minutes.toString()} min`;
 
             const minFuelKg = this.getMinFuelKg(state);
-            this.elements.flightplanFuel.textContent =
-                minFuelKg !== null
-                    ? minFuelKg > 9000
-                        ? `${numberFormat(minFuelKg / 1000, 1)} t`
-                        : `${numberFormat(minFuelKg)} kg`
-                    : "N/A";
+            this.elements.flightplanFuel.textContent = minFuelKg !== null ? this.fuelFormat(minFuelKg) : "N/A";
 
-            this.checkRangeWarning(state, minFuelKg);
+            this.checkRangeWarning(state);
         });
 
         const airportList = await sendToMain<AeroflyAirportCoordinatesObject[]>("airports:get-list");
@@ -214,28 +216,42 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
         }
         return minFuelKg;
     }
+    private checkRangeWarning(state: AppState) {
+        const maxRangeNm = state.aircraftData?.maximumRangeNm ?? 0;
+        const warnIconClass = this.getWarnIconClass(state.route.distance_nm, maxRangeNm);
 
-    private checkRangeWarning(state: AppState, minFuelKg: number | null) {
-        const hasEnoughRange = state.route.distance_nm <= (state.aircraftData?.maximumRangeNm ?? 0);
+        this.elements.warnIcon.classList = warnIconClass;
+        this.elements.warnIcon.title = this.getWarnIconTitle(warnIconClass, maxRangeNm);
+    }
 
-        const maxRangeTitle = `max ${numberFormat(state.aircraftData?.maximumRangeNm ?? 0)} NM`;
-        this.elements.flightplanDistance.title = hasEnoughRange
-            ? `Enough range for non-stop flight (${maxRangeTitle})`
-            : `Not enough range for non-stop flight (${maxRangeTitle})`;
-        this.elements.flightplanDistance.classList.toggle("input-warning", !hasEnoughRange);
+    private getWarnIconClass(requiredRangeNm: number | null, maxRangeNm: number): FlightPlanWarnIconClass {
+        if (!requiredRangeNm) {
+            return "inactive";
+        }
 
-        const hasEnoughFuel = minFuelKg === null || minFuelKg <= (state.aircraftData?.maximumFuelMassKg ?? 0);
+        if (requiredRangeNm >= maxRangeNm) {
+            return "out-of-range";
+        }
 
-        const maxFuelTitle = `max ${numberFormat(state.aircraftData?.maximumFuelMassKg ?? 0)} kg`;
+        if (requiredRangeNm >= maxRangeNm * 0.85) {
+            return "critical-range";
+        }
 
-        this.elements.flightplanFuel.title =
-            minFuelKg === null
-                ? `Fuel data not available for this aircraft`
-                : hasEnoughFuel
-                  ? `Enough fuel capacity for non-stop flight (${maxFuelTitle})`
-                  : `Not enough fuel capacity for non-stop flight (${maxFuelTitle})`;
-        this.elements.flightplanFuel.classList.toggle("input-warning", !hasEnoughFuel);
-        this.elements.flightplanFuel.classList.toggle("inactive", minFuelKg === null);
+        return "in-range";
+    }
+
+    private getWarnIconTitle(warnClass: FlightPlanWarnIconClass, maxRangeNm: number): string {
+        const maxRangeTitle = `max ${numberFormat(maxRangeNm)} NM`;
+        switch (warnClass) {
+            case "inactive":
+                return `Range data not available for this aircraft`;
+            case "out-of-range":
+                return `Not enough range for non-stop flight (${maxRangeTitle})`;
+            case "critical-range":
+                return `Critical range for non-stop flight (${maxRangeTitle})`;
+            default:
+                return `Enough range for non-stop flight (${maxRangeTitle})`;
+        }
     }
 
     private getElements(isOrigin = false) {
@@ -243,6 +259,10 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
             input: isOrigin ? this.elements.flightplanOrigin : this.elements.flightplanDestination,
             dataList: isOrigin ? this.elements.flightplanOriginList : this.elements.flightplanDestinationList,
         };
+    }
+
+    private fuelFormat(fuelKg: number): string {
+        return fuelKg > 9000 ? `${numberFormat(fuelKg / 1000, 1)} t` : `${numberFormat(fuelKg)} kg`;
     }
 
     static registerElement() {

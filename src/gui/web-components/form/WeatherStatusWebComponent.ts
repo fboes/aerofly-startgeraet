@@ -1,5 +1,3 @@
-import type { AeroflylightCategoryUs, AeroflylightCategoryIcao } from "../../../core/util/AeroflyFlightHelper.js";
-import { sendToMain } from "../../renderer/sendToMain.js";
 import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebComponent.base.js";
 import { registerElement } from "../../renderer/registerElement.js";
 
@@ -9,33 +7,18 @@ export class WeatherStatusWebComponent extends BaseStateSubscriberWebComponent {
     private elements!: {
         flightCategoryUs: HTMLSelectElement;
         flightCategoryIcao: HTMLSelectElement;
+        mixedSpan: HTMLSpanElement;
     };
 
     private initialize() {
-        this.setAttribute("aria-role", "region");
         this.innerHTML = `\
-<div class="d-flex">
-    <div class="form-group">
-        <label for="flight-category-icao" class="header"><startgeraet-icon icon="cloud-sun"></startgeraet-icon>&nbsp;Flight category</label>
-        <select id="flight-category-icao">
-            <option value="VFR">VFR</option>
-            <option value="IFR">IFR</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label for="flight-category-us">Flight category (US)</label>
-        <select id="flight-category-us">
-            <option value="VFR">VFR</option>
-            <option value="MVFR">MVFR</option>
-            <option value="IFR">IFR</option>
-            <option value="LIFR">LIFR</option>
-        </select>
-    </div>
-</div>
+<span><output id="flight-category-us" title="Flight category (US)"></output> /</span>
+<output id="flight-category-icao" title="Flight category (ICAO)"></output>
 `;
         this.elements = {
             flightCategoryUs: this.querySelector("#flight-category-us") as HTMLSelectElement,
             flightCategoryIcao: this.querySelector("#flight-category-icao") as HTMLSelectElement,
+            mixedSpan: this.querySelector("span") as HTMLSpanElement,
         };
     }
 
@@ -46,27 +29,24 @@ export class WeatherStatusWebComponent extends BaseStateSubscriberWebComponent {
         }
 
         this.subscribeToStateUpdates((state) => {
-            this.elements.flightCategoryUs.value = state.flightCategory.us;
-            this.elements.flightCategoryIcao.value = state.flightCategory.icao;
-        });
+            const isMixed = state.flightCategory.us !== state.flightCategory.icao;
 
-        this.elements.flightCategoryUs.addEventListener("change", this.handleFlightCategoryUsChange);
-        this.elements.flightCategoryIcao.addEventListener("change", this.handleFlightCategoryIcaoChange);
+            this.elements.mixedSpan.style.display = isMixed ? "inline" : "none";
+
+            this.elements.flightCategoryUs.innerText = state.flightCategory.us;
+            this.elements.flightCategoryUs.title = `US flight category: ` + state.flightCategory.us;
+            this.elements.flightCategoryUs.classList = state.flightCategory.us.toLowerCase();
+
+            this.elements.flightCategoryIcao.innerText = state.flightCategory.icao;
+            this.elements.flightCategoryIcao.title =
+                (isMixed ? `ICAO flight category: ` : `Flight category: `) + state.flightCategory.icao;
+            this.elements.flightCategoryIcao.classList = state.flightCategory.icao.toLowerCase();
+        });
     }
 
     disconnectedCallback(): void {
         super.disconnectedCallback();
-        this.elements.flightCategoryUs.removeEventListener("change", this.handleFlightCategoryUsChange);
-        this.elements.flightCategoryIcao.removeEventListener("change", this.handleFlightCategoryIcaoChange);
     }
-
-    private handleFlightCategoryUsChange = () => {
-        sendToMain("flight-category:us:set", this.elements.flightCategoryUs.value as AeroflylightCategoryUs);
-    };
-
-    private handleFlightCategoryIcaoChange = () => {
-        sendToMain("flight-category:icao:set", this.elements.flightCategoryIcao.value as AeroflylightCategoryIcao);
-    };
 
     static registerElement() {
         registerElement("startgeraet-weather-status", WeatherStatusWebComponent);

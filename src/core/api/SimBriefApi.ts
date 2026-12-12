@@ -1,5 +1,5 @@
-import { ErrorFormatted } from "../util/ErrorFormatted.js";
-import { fetchJson } from "./fetchJson.js";
+import { fmt } from "../formatter/format.js";
+import { FetchError, fetchJson } from "./fetchJson.js";
 import { SimBriefApiErrorSchema, SimBriefApiPayloadSchema, type SimBriefApiPayload } from "./SimBriefApi.type.js";
 
 /**
@@ -16,9 +16,9 @@ export async function fetchSimBriefFlightPlan(username: string): Promise<SimBrie
         const body: unknown = await response.json().catch(() => undefined);
         const errorResponse = SimBriefApiErrorSchema.safeParse(body);
 
-        throw new ErrorFormatted(
-            (errorResponse.success && errorResponse.data.fetch?.status) || `Response status: {{ status }}`,
-            { status: response.status.toString() },
+        throw new FetchError(
+            (errorResponse.success && errorResponse.data.fetch?.status) || response.status.toString(),
+            response.status,
         );
     }
 
@@ -26,7 +26,7 @@ export async function fetchSimBriefFlightPlan(username: string): Promise<SimBrie
 
     if (!result.success) {
         const details = result.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join("; ");
-        throw new ErrorFormatted(`Invalid SimBrief response: {{ details }}`, { details });
+        throw new FetchError(fmt(`Invalid SimBrief response: {{ details }}`, { details }), response.status);
     }
 
     return result.data;

@@ -15,14 +15,16 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         windSpeed: HTMLInputElement;
         windGust: HTMLInputElement;
         windDirection: HTMLInputElement;
+        windPill: HTMLOutputElement;
     };
 
     private initialize() {
         this.setAttribute("aria-role", "region");
         this.innerHTML = `\
+<h3><startgeraet-icon icon="wind"></startgeraet-icon> Wind</h3>
 <div class="d-flex">
     <div class="form-group">
-        <label for="wind-speed" class="header"><startgeraet-icon icon="wind"></startgeraet-icon>&nbsp;Wind</label>
+        <label for="wind-speed">Wind speed</label>
         <span class="input-group">
             <input id="wind-speed" type="number" min="0" value="5" />
             <span>kts</span>
@@ -43,12 +45,17 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         </span>
     </div>
 </div>
+
+<span class="section-pill">
+    <output title="Beaufort scale"></output>
+</span>
         `;
 
         this.elements = {
             windSpeed: this.querySelector("#wind-speed") as HTMLInputElement,
             windGust: this.querySelector("#wind-gust") as HTMLInputElement,
             windDirection: this.querySelector("#wind-direction") as HTMLInputElement,
+            windPill: this.querySelector(".section-pill output") as HTMLOutputElement,
         };
     }
 
@@ -76,6 +83,10 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
                 state.aeroflyFlight.wind.gust_kts !== 0 &&
                     state.aeroflyFlight.wind.gust_kts < state.aeroflyFlight.wind.speed_kts,
             );
+
+            const severity = this.windServerity(state.aeroflyFlight.wind.speed_kts);
+            this.elements.windPill.innerText = severity;
+            this.elements.windPill.classList = severity.toLowerCase();
         });
 
         this.addEventListener("input", this.handleChange);
@@ -90,6 +101,26 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
         this.elements.windDirection.valueAsNumber = (this.elements.windDirection.valueAsNumber + 360) % 360;
         sendToMain("wind:set", this.state);
     };
+
+    private windServerity(windSpeedKnots: number): string {
+        if (windSpeedKnots < 22) {
+            return "Light";
+        }
+
+        if (windSpeedKnots < 34) {
+            return "Strong";
+        }
+
+        if (windSpeedKnots < 48) {
+            return "Gale";
+        }
+
+        if (windSpeedKnots < 64) {
+            return "Storm";
+        }
+
+        return "Hurrican";
+    }
 
     static registerElement() {
         registerElement("startgeraet-wind", WindWebComponent);
