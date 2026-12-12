@@ -59,28 +59,17 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
     <tr class="form-group">
       <th scope="row">From</th>
       <td>
-        <input id="flightplan-origin" class="icao" list="flightplan-origin-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" />
+        <input id="flightplan-origin" class="icao" list="flightplan-origin-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" title="Origin airport ICAO code" />
         <datalist id="flightplan-origin-list"></datalist>
       </td>
       <td>
         <output id="flightplan-origin-name">Unknown</output>
       </td>
     </tr>
-
-    <tr>
-      <th></th>
-      <td colspan="3">
-        <strong>▸</strong> &nbsp;
-        <output id="flightplan-distance">0NM</output> <span class="vr">|</span>
-        <output id="flightplan-time">Unknown</output> <span class="vr">|</span>
-        Fuel: <output id="flightplan-fuel">N/A</output>
-      </td>
-    </tr>
-
     <tr class="form-group">
       <th scope="row">To</th>
       <td>
-        <input id="flightplan-destination" class="icao" list="flightplan-destination-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" />
+        <input id="flightplan-destination" class="icao" list="flightplan-destination-list" pattern="[A-Za-z0-9]+" autocapitalize="characters" title="Destination airport ICAO code" />
         <datalist id="flightplan-destination-list"></datalist>
      </td>
      <td>
@@ -90,8 +79,15 @@ export class FlightplanWebComponent extends BaseStateSubscriberWebComponent {
   </tbody>
 </table>
 
+<div class="route-info">
+    <strong>▸</strong> &nbsp;
+    Distance: <output id="flightplan-distance">0NM</output> <span class="vr">|</span>
+    ETE: <output id="flightplan-time">Unknown</output> <span class="vr">|</span>
+    Min fuel: <output id="flightplan-fuel">N/A</output>
+</div>
+
 <span class="section-pill">
-  <startgeraet-icon icon="fuel-pump"></startgeraet-icon>
+    <startgeraet-icon icon="fuel-pump"></startgeraet-icon>
 </span>
 `;
         this.elements = {

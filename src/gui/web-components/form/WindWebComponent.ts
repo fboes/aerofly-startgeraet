@@ -103,8 +103,12 @@ export class WindWebComponent extends BaseStateSubscriberWebComponent {
     };
 
     private windServerity(windSpeedKnots: number): string {
-        if (windSpeedKnots < 22) {
+        if (windSpeedKnots < 11) {
             return "Light";
+        }
+
+        if (windSpeedKnots < 22) {
+            return "Moderate";
         }
 
         if (windSpeedKnots < 34) {

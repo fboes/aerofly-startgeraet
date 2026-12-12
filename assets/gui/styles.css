@@ -283,7 +283,6 @@ sup {
 /* ----- Form --------------------------------------------------------------- */
 
 label,
-output,
 button {
     display: block;
 }
@@ -811,6 +810,7 @@ startgeraet-wind {
             background-color: var(--color-green);
         }
 
+        &.moderate,
         &.strong {
             background-color: var(--color-blue);
         }
@@ -846,6 +846,11 @@ startgeraet-time-and-date {
 }
 
 startgeraet-flightplan {
+    .route-info {
+        font-size: var(--fontsize-small);
+        padding-block-start: 0.5rem;
+    }
+
     .section-pill startgeraet-icon {
         &.inactive {
             background-color: var(--color-darken);
