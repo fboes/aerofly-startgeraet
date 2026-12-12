@@ -12,7 +12,7 @@ import type {
     AviationWeatherNormalizedMetar,
     AviationWeatherApiNormalizedTaf,
 } from "./AviationWeatherApi.type.js";
-import { fetchJson } from "./fetchJson.js";
+import { FetchError, fetchJson } from "./fetchJson.js";
 
 export class AviationWeatherApi {
     async fetchMetar(ids: string[], date: Date | null = null): Promise<AviationWeatherApiMetar[]> {
@@ -166,11 +166,11 @@ export class AviationWeatherApi {
 
         const response = await fetchJson(url);
         if (!response.ok) {
-            throw new Error(`API request failed with status ${response.status}: ${response.statusText}`);
+            throw new FetchError(response.statusText || "API request failed", response.status);
         }
 
         if (!response.body || response.status === 204) {
-            throw new Error(`API request failed, no result returned`);
+            throw new FetchError(response.statusText || `API request failed, no result returned`, response.status);
         }
 
         return (await response.json()) as T;

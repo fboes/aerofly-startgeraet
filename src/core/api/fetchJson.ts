@@ -22,3 +22,12 @@ export async function fetchJson(input: string | URL | Request, timeoutMs = 15_00
         signal: AbortSignal.any([request.signal, AbortSignal.timeout(timeoutMs)]),
     });
 }
+
+export class FetchError extends Error {
+    constructor(
+        messageRaw: string,
+        public readonly status: number,
+    ) {
+        super(messageRaw + ` (HTTP ${status})`);
+    }
+}
