@@ -254,7 +254,7 @@ sup {
                 flex: 2 32rem;
             }
 
-            @media screen and (max-width: 43rem) {
+            @media screen and (max-width: 32rem) {
                 flex: 1 100%;
             }
         }
@@ -705,7 +705,7 @@ startgeraet-aside {
     }
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 60rem) {
     body {
         padding-inline-end: 28.5rem;
     }
