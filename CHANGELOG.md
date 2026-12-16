@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [2.9.1] - 2026-12-16
+
+- Adding new aircraft and airports for Aerofly FS 4 beta
+
+## [2.9.0] - 2026-12-12
+
 - Major GUI update
 - Added support for adding local custom aircraft to aircraft selection list
 
