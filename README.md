@@ -6,7 +6,7 @@
 
 Introducing the Aerofly Startgerät for Microsoft Windows, Apple macOS and Linux, as an extended main menu for [Aerofly Flight Simulator 4](https://www.aerofly.com/). This adds multiple additional options to set-up your flight:
 
-- Change aircraft, livery as well as set-up fuel and payload.
+- Change aircraft and livery.
 - Time & date
   - Manually set time and date in UTC
   - Manually set time and date for the current departure airport time zone
@@ -14,7 +14,6 @@ Introducing the Aerofly Startgerät for Microsoft Windows, Apple macOS and Linux
 - Weather
   - Change weather with settings in feet, statute miles and other meaningful units.
   - Import weather for given time, date and departure airport via [Aviation Weather Center API](https://aviationweather.gov/). Weather can be imported for up to two weeks in the past, for almost any bigger airport around the globe.
-  - Read weather from METAR string
 - Flight plans
   - Import flight plans as well as aircraft, airline, time, date and weather settings from [SimBrief](https://www.simbrief.com/) via API.
   - Import a flight plan from local import directory. See below for supported flight plan file formats.
