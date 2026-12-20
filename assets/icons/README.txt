@@ -38,4 +38,4 @@ if (process.platform === 'linux') {
 //   "icon": "assets/macos/icon.icns"
 // }
 
-Generated with WebUtils - https://webutils.app
+Generated with WebUtils - https://webutils.io

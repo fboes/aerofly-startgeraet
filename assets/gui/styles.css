@@ -488,6 +488,15 @@ table {
     }
 }
 
+.d-flex {
+    align-items: stretch;
+}
+
+.input-group,
+.form-check {
+    flex-wrap: nowrap;
+}
+
 .d-col {
     columns: 20rem 3;
     column-gap: 1rem;
@@ -496,16 +505,6 @@ table {
         break-inside: avoid;
         margin-bottom: 1rem;
     }
-}
-
-.input-group,
-.form-check {
-    flex-wrap: nowrap;
-}
-
-span.d-flex,
-.form-check {
-    gap: 0.5rem;
 }
 
 /* ----- Bootstrap formatting ----------------------------------------------- */
