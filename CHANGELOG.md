@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Added application aircraft parser
 - Changed organization of aircraft in GUI menu
 - Improved form layout
 

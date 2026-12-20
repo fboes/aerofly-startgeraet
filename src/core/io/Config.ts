@@ -30,10 +30,24 @@ function findMainMcfDirectory(): string | null {
     }, null);
 }
 
+/*function findAeroflyApplicationDirectory(): string | null {
+    return [
+        path.join("C:/Program Files (x86)/Steam", "Documents", "Aerofly FS 4"), // (Microsoft Windows)
+        path.join(os.homedir(), "Library", "Application Support", "Steam", "Aerofly FS 4"), // (Apple macOS, Steam Version)
+        path.join(os.homedir(), ".steam", "steam", "Aerofly FS 4"), // (Linux, hidden folder)
+    ].reduce((acc: null | string, possiblePath: string) => {
+        if (fs.existsSync(possiblePath)) {
+            return possiblePath;
+        }
+        return acc;
+    }, null);
+}*/
+
 export type ConfigTheme = "system" | "light" | "dark";
 
 export type ConfigData = {
     mainMcfFilePath: string | null;
+    aeroflyApplicationDirectory: string | null;
     simBriefUserName: string;
     useSimBriefWeather: number;
     keepSimBriefTocTod: boolean;
@@ -55,6 +69,7 @@ export type ConfigData = {
 
 export const CONFIG_DEFAULTS: ConfigData = {
     mainMcfFilePath: String(process.env.AEROFLY_USER_DIRECTORY ?? "") || findMainMcfDirectory(),
+    aeroflyApplicationDirectory: String(process.env.AEROFLY_APPLICATION_DIRECTORY ?? ""),
     simBriefUserName: String(process.env.SIMBRIEF_USERNAME ?? ""),
     useSimBriefWeather: 0,
     keepSimBriefTocTod: false,
@@ -94,6 +109,17 @@ export class Config {
 
     set mainMcfDirectory(mainMcfDirectory: string) {
         this.conf.set("mainMcfFilePath", mainMcfDirectory.trim());
+    }
+
+    /**
+     * @returns The directory containing Aerofly FS 4. Used for finding resources from application.
+     */
+    get aeroflyApplicationDirectory(): string | null {
+        return this.conf.get("aeroflyApplicationDirectory");
+    }
+
+    set aeroflyApplicationDirectory(aeroflyApplicationDirectory: string) {
+        this.conf.set("aeroflyApplicationDirectory", aeroflyApplicationDirectory.trim());
     }
 
     /**

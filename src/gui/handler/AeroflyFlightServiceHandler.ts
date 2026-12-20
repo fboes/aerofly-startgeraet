@@ -155,6 +155,7 @@ export class AeroflyFlightServiceHandler {
         });
 
         this.ipcMain.handle("config:choose-main-mcf-path", this.chooseMainMcfPath);
+        this.ipcMain.handle("config:choose-aerofly-application-directory", this.chooseAeroflyApplicationDirectory);
         this.ipcMain.handle("flightplan:set", this.setFlightplan);
         this.ipcMain.handle("flightplan:import-simbrief", this.importSimbrief);
         this.ipcMain.handle("flightplan:import-file", this.openDialogAndImportFile);
@@ -226,6 +227,34 @@ export class AeroflyFlightServiceHandler {
         }
 
         return createNotificationPayload("Successfully located main.mcf file", "success");
+    };
+
+    private chooseAeroflyApplicationDirectory = async (
+        event: IpcMainInvokeEvent,
+        payload: SettingsWebComponentState,
+    ): Promise<NotificationEventPayload<undefined>> => {
+        const result = await dialog.showOpenDialog(this.win, {
+            title: "Select Aerofly Application Directory",
+            defaultPath: payload.aeroflyApplicationDirectory || this.service.config.aeroflyApplicationDirectory || "",
+            properties: ["openDirectory"],
+        });
+
+        if (result.canceled) {
+            return createNotificationPayload("");
+        }
+
+        try {
+            const filepath = result.filePaths[0];
+            if (!filepath) {
+                return createNotificationPayload("No directory selected", "error");
+            }
+            this.service.config.aeroflyApplicationDirectory = filepath;
+            this.sendStateUpdate();
+        } catch (error) {
+            return createNotificationErrorPayload(error);
+        }
+
+        return createNotificationPayload("Successfully set application directory", "success");
     };
 
     private setFlightplan = async (

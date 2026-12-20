@@ -53,18 +53,23 @@ export function findAeroflyAircraftByTag(tag: string): AeroflyAircraft[] {
  * Add local Aerofly FS aircraft from the given config to the global AeroflyAircraftLiveries list.
  * This allows to use local aircraft in the AeroflyFlightService.
  *
- * @param config The configuration object containing the main MCF file path.
+ * @param config The configuration object containing the main MCF directory as well as the application directory.
  */
 export function addLocalAeroflyAircraft(config: Config): void {
-    if (!config.mainMcfDirectory) {
-        return;
+    if (config.aeroflyApplicationDirectory) {
+        const baseAircraft = getAeroflyAircraftListing(path.join(config.aeroflyApplicationDirectory, "aircraft"));
+
+        if (baseAircraft.length !== 0) {
+            // Replacing original aircraft set
+            AeroflyAircraftLiveries.splice(0, AeroflyAircraftLiveries.length, ...baseAircraft);
+        }
     }
 
-    const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfDirectory, "aircraft"));
+    if (config.mainMcfDirectory) {
+        const additionalAircraft = getAeroflyAircraftListing(path.join(config.mainMcfDirectory, "aircraft"));
 
-    if (additionalAircraft.length === 0) {
-        return;
+        if (additionalAircraft.length !== 0) {
+            AeroflyAircraftLiveries.push(...additionalAircraft);
+        }
     }
-
-    AeroflyAircraftLiveries.push(...additionalAircraft);
 }

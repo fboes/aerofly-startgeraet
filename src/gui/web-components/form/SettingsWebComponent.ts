@@ -5,6 +5,7 @@ import type { ConfigTheme } from "../../../core/io/Config.js";
 
 export type SettingsWebComponentState = {
     mainMcfFilePath: string;
+    aeroflyApplicationDirectory: string;
     theme: ConfigTheme;
     fontSizePercent: number;
 };
@@ -15,6 +16,8 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
     private elements!: {
         mainMcfFilePath: HTMLInputElement;
         mainMcfFilePathChooser: HTMLButtonElement;
+        aeroflyApplicationDirectory: HTMLInputElement;
+        aeroflyApplicationDirectoryChooser: HTMLButtonElement;
         theme: HTMLSelectElement;
         fontSizePercent: HTMLSelectElement;
     };
@@ -22,6 +25,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
     get state(): SettingsWebComponentState {
         return {
             mainMcfFilePath: this.elements.mainMcfFilePath.value,
+            aeroflyApplicationDirectory: this.elements.aeroflyApplicationDirectory.value,
             theme: this.elements.theme.value as ConfigTheme,
             fontSizePercent: Number(this.elements.fontSizePercent.value),
         };
@@ -41,6 +45,13 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             <span class="d-flex">
                 <input id="settings-mainmcffilepath" type="text" required />
                 <button id="choose-mainmcffilepath">Choose</button>
+            </span>
+        </div>
+        <div class="form-group">
+            <label for="settings-aerofly-applicationdirectory">Directory containing Aerofly FS 4</label>
+            <span class="d-flex">
+                <input id="settings-aerofly-applicationdirectory" type="text" required />
+                <button id="choose-aerofly-applicationdirectory">Choose</button>
             </span>
         </div>
         <div class="form-group">
@@ -68,6 +79,12 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
         this.elements = {
             mainMcfFilePath: this.querySelector("#settings-mainmcffilepath") as HTMLInputElement,
             mainMcfFilePathChooser: this.querySelector("#choose-mainmcffilepath") as HTMLButtonElement,
+            aeroflyApplicationDirectory: this.querySelector(
+                "#settings-aerofly-applicationdirectory",
+            ) as HTMLInputElement,
+            aeroflyApplicationDirectoryChooser: this.querySelector(
+                "#choose-aerofly-applicationdirectory",
+            ) as HTMLButtonElement,
             theme: this.querySelector("#settings-theme") as HTMLSelectElement,
             fontSizePercent: this.querySelector("#settings-fontsizepercent") as HTMLSelectElement,
         };
@@ -81,6 +98,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
 
         this.subscribeToStateUpdates((state) => {
             this.elements.mainMcfFilePath.value = state.config.mainMcfFilePath ?? "";
+            this.elements.aeroflyApplicationDirectory.value = state.config.aeroflyApplicationDirectory ?? "";
             this.elements.theme.value = state.config.theme ?? "system";
 
             const fontSize = state.config.fontSizePercent ?? 93.75;
@@ -90,12 +108,20 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
 
         this.addEventListener("input", this.handleChange);
         this.elements.mainMcfFilePathChooser.addEventListener("click", this.handlePathChooserClick);
+        this.elements.aeroflyApplicationDirectoryChooser.addEventListener(
+            "click",
+            this.handleapplicationDirectoryChooserClick,
+        );
     }
 
     disconnectedCallback(): void {
         super.disconnectedCallback();
         this.removeEventListener("input", this.handleChange);
         this.elements.mainMcfFilePathChooser.removeEventListener("click", this.handlePathChooserClick);
+        this.elements.aeroflyApplicationDirectoryChooser.removeEventListener(
+            "click",
+            this.handleapplicationDirectoryChooserClick,
+        );
     }
 
     handleChange = async () => {
@@ -104,6 +130,10 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
 
     handlePathChooserClick = async () => {
         sendToMain("config:choose-main-mcf-path", this.state);
+    };
+
+    handleapplicationDirectoryChooserClick = async () => {
+        sendToMain("config:choose-aerofly-application-directory", this.state);
     };
 
     static registerElement() {
