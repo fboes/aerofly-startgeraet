@@ -33,7 +33,7 @@ export class VisibilityWebComponent extends BaseStateSubscriberWebComponent {
     <div class="form-group">
         <label for="visibility-meters">Visibility m</label>
         <span class="input-group">
-            <input id="visibility-meters" type="number" min="0" step="100" value="9999" />
+            <input id="visibility-meters" type="number" min="0" step="100" value="9999" class="altitude" />
             <span>m</span>
         </span>
     </div>

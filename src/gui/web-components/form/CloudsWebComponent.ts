@@ -35,7 +35,7 @@ export class CloudsWebComponent extends BaseStateSubscriberWebComponent {
     <th scope="row">${i + 1}</th>
     <td class="form-group">
         <span class="d-flex">
-            <input id="clouds-${i}-base" title="Cloud base" type="number" step="100" value="${[1000, 5000, 10000][i]}" min="0" />
+            <input id="clouds-${i}-base" title="Cloud base" type="number" step="100" value="${[1000, 5000, 10000][i]}" min="0" class="altitude" />
             <span>ft</span>
         </span>
     </td>

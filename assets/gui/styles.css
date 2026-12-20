@@ -44,6 +44,7 @@
     --color-darken-2: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.4));
     --color-darken-3: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.5));
     --color-lighten: light-dark(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.3));
+    --color-lighten-2: light-dark(rgba(255, 255, 255, 0.8), rgba(0, 0, 0, 0.6));
     --color-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
 
     --border-standard: 1px solid var(--color-darken);
@@ -304,7 +305,9 @@ textarea {
     font: inherit;
     border: none;
     accent-color: var(--color-highlight);
+    background-color: var(--color-lighten-2);
     width: 100%;
+    border-radius: 0.25rem;
 
     + label {
         margin-block-start: 1rem;
@@ -316,24 +319,15 @@ textarea {
     }
 }
 
-select,
-input {
-    background: none;
-}
-
-textarea {
-    background-color: var(--color-lighten);
-    border: var(--border-standard);
-    padding: 0.5rem;
-    border-radius: 0.25rem;
-    font-size: var(--fontsize-input);
-}
-
 input {
     width: auto;
 
     &[type="number"] {
-        max-width: 4.5rem;
+        max-width: 3rem;
+
+        &.altitude {
+            max-width: 5.5rem;
+        }
     }
 
     &.icao {
@@ -484,10 +478,10 @@ table {
 .input-group,
 .form-check {
     display: flex;
-    gap: 1rem;
+    gap: 0.66rem;
     flex-wrap: wrap;
     align-content: stretch;
-    align-items: stretch;
+    align-items: baseline;
 
     > * {
         flex-grow: 1;

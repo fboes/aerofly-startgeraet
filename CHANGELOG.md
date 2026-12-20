@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Changed organization of aircraft in GUI menu
+- Improved form layout
 
 ## [2.9.1] - 2026-12-16
 

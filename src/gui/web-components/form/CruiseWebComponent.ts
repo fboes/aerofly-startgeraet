@@ -38,7 +38,7 @@ export class CruiseWebComponent extends BaseStateSubscriberWebComponent {
      <div class="form-group">
         <label for="aircraft-cruise-altitude">Cruise altitude</label>
         <span class="input-group">
-            <input id="aircraft-cruise-altitude" type="number" min="0" step="1" />
+            <input id="aircraft-cruise-altitude" type="number" min="0" step="1" class="altitude" />
             <span>ft</span>
         </span>
     </div>

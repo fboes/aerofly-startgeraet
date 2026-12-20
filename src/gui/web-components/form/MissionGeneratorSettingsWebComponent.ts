@@ -181,6 +181,9 @@ export class MissionGeneratorSettingsWebComponent extends HTMLElement {
             if (c.example) {
                 input.placeholder = c.example.toString();
             }
+            if ((c.title || c.name)?.match(/(altitude|height|elevation)/i)) {
+                input.classList.add("altitude");
+            }
         }
 
         if (input instanceof HTMLInputElement) {
