@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed organization of aircraft in GUI menu
+
 ## [2.9.1] - 2026-12-16
 
 - Adding new aircraft and airports for Aerofly FS 4 beta

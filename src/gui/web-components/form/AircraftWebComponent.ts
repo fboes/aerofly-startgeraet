@@ -9,6 +9,28 @@ export type AircraftWebComponentState = {
     aircraftPaintscheme: string;
 };
 
+export type AircraftWebComponentOption = {
+    value: string;
+    label: string;
+};
+
+export type AircraftWebComponentOptgroupKey =
+    | "airliner"
+    | "general_aviation"
+    | "military"
+    | "historical"
+    | "helicopter"
+    | "aerobatic"
+    | "glider";
+
+export type AircraftWebComponentOptgroup = Record<
+    AircraftWebComponentOptgroupKey,
+    {
+        label: string;
+        options: AircraftWebComponentOption[];
+    }
+>;
+
 export class AircraftWebComponent extends BaseStateSubscriberWebComponent {
     private isInitialized = false;
     private showIcaoCode = true;
@@ -61,42 +83,8 @@ export class AircraftWebComponent extends BaseStateSubscriberWebComponent {
             this.isInitialized = true;
         }
 
-        sendToMain<AeroflyAircraft[]>("aircraft:update").then((aircraft) => {
-            let currentOptGroup = "";
-            const aircraftLenght = aircraft.length;
-            return (this.elements.aircraftName.innerHTML = aircraft
-                .sort((a, b) => a.nameFull.localeCompare(b.nameFull))
-                .map((aircraft, index) => {
-                    const isLast = index === aircraftLenght - 1;
-                    const manufacturerName = aircraft.nameFull.split(" ")[0];
-                    const needsOptGroup =
-                        manufacturerName === "Boeing" ||
-                        manufacturerName === "Airbus" ||
-                        manufacturerName === "Bombardier" ||
-                        manufacturerName === "Embraer";
-                    let optionLabel = aircraft.nameFull;
-
-                    if (this.showIcaoCode && aircraft.icaoCode) {
-                        optionLabel += ` [${aircraft.icaoCode}]`;
-                    }
-
-                    let optionHtml = ``;
-
-                    if ((currentOptGroup && currentOptGroup !== manufacturerName) || isLast) {
-                        currentOptGroup = "";
-                        optionHtml += `</optgroup>`;
-                    }
-
-                    if (needsOptGroup && currentOptGroup !== manufacturerName) {
-                        currentOptGroup = manufacturerName;
-                        optionHtml += `<optgroup label="${html(manufacturerName)}">`;
-                    }
-
-                    optionHtml += `<option value="${html(aircraft.aeroflyCode)}">${html(optionLabel)}</option>`;
-
-                    return optionHtml;
-                })
-                .join(""));
+        sendToMain<AeroflyAircraft[]>("aircraft:update").then((aircraftList) => {
+            this.elements.aircraftName.innerHTML = this.createAircraftOptionsHtml(aircraftList);
         });
 
         this.subscribeToStateUpdates((state) => {
@@ -124,6 +112,86 @@ export class AircraftWebComponent extends BaseStateSubscriberWebComponent {
     disconnectedCallback(): void {
         super.disconnectedCallback();
         this.removeEventListener("change", this.handleChange);
+    }
+
+    /**
+     * @returns all aircraft, split up into `<optgroup>`
+     */
+    private createAircraftOptionsHtml(aircraftList: AeroflyAircraft[]) {
+        const optgroups: AircraftWebComponentOptgroup = {
+            airliner: {
+                label: "Airliner",
+                options: [],
+            },
+            helicopter: {
+                label: "Helicopters",
+                options: [],
+            },
+            general_aviation: {
+                label: "General Aviation",
+                options: [],
+            },
+            historical: {
+                label: "Historical Aircraft",
+                options: [],
+            },
+            military: {
+                label: "Military Aircraft",
+                options: [],
+            },
+            aerobatic: {
+                label: "Aerobatic aircraft",
+                options: [],
+            },
+            glider: {
+                label: "Gliders",
+                options: [],
+            },
+        };
+
+        for (const aircraft of aircraftList) {
+            const o: AircraftWebComponentOption = {
+                value: aircraft.aeroflyCode,
+                label: aircraft.nameFull,
+            };
+
+            if (aircraft.tags.includes("historical")) {
+                optgroups.historical.options.push(o);
+            } else if (aircraft.tags.includes("airliner")) {
+                optgroups.airliner.options.push(o);
+            } else if (aircraft.tags.includes("helicopter")) {
+                optgroups.helicopter.options.push(o);
+            } else if (aircraft.tags.includes("military")) {
+                optgroups.military.options.push(o);
+            } else if (aircraft.tags.includes("glider")) {
+                optgroups.glider.options.push(o);
+            } else if (aircraft.tags.includes("aerobatic")) {
+                optgroups.aerobatic.options.push(o);
+            } else {
+                optgroups.general_aviation.options.push(o);
+            }
+        }
+
+        const optHtml: string[] = [];
+        for (const optgroup of [
+            optgroups.airliner,
+            optgroups.general_aviation,
+            optgroups.military,
+            optgroups.historical,
+            optgroups.helicopter,
+            optgroups.aerobatic,
+            optgroups.glider,
+        ]) {
+            if (optgroup === undefined || optgroup.options.length === 0) {
+                continue;
+            }
+            optHtml.push(`<optgroup label="${html(optgroup.label)}">`);
+            for (const option of optgroup.options) {
+                optHtml.push(`<option value="${html(option.value)}">${html(option.label)}</option>`);
+            }
+            optHtml.push("</optgroup>");
+        }
+        return optHtml.join("");
     }
 
     private handleChange = () => {
