@@ -32,9 +32,9 @@ function findMainMcfDirectory(): string | null {
 
 /*function findAeroflyApplicationDirectory(): string | null {
     return [
-        path.join("C:/Program Files (x86)/Steam", "Documents", "Aerofly FS 4"), // (Microsoft Windows)
-        path.join(os.homedir(), "Library", "Application Support", "Steam", "Aerofly FS 4"), // (Apple macOS, Steam Version)
-        path.join(os.homedir(), ".steam", "steam", "Aerofly FS 4"), // (Linux, hidden folder)
+        path.join("C:/Program Files (x86)/Steam", "Documents", "Aerofly FS 4 Flight Simulator"), // (Microsoft Windows)
+        path.join(os.homedir(), "Library", "Application Support", "Steam", "Aerofly FS 4 Flight Simulator"), // (Apple macOS, Steam Version)
+        path.join(os.homedir(), ".steam", "steam", "Aerofly FS 4 Flight Simulator"), // (Linux, hidden folder)
     ].reduce((acc: null | string, possiblePath: string) => {
         if (fs.existsSync(possiblePath)) {
             return possiblePath;

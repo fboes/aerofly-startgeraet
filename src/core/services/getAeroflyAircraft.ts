@@ -7,6 +7,8 @@ import { getAeroflyAircraftListing } from "@fboes/aerofly-aircraft-parser";
 export const AIRCRAFT_TYPE_HELICOPTER = "helicopter";
 export const AIRCRAFT_TYPE_GILDER = "glider";
 
+//const AeroflyAircraftLiveries: AeroflyAircraft[] = [];
+
 /**
  * Find detail data for Aerofly FS aircraft and liveries.
  * Interface to `@fboes/aerofly-data` JSON data.
