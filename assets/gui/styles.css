@@ -876,6 +876,9 @@ startgeraet-aircraft {
 
 startgeraet-settings {
     text-align: start;
+    dialog {
+        width: 90%;
+    }
 
     .form-group {
         margin-block-start: 1rem;
