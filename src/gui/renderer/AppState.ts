@@ -6,10 +6,6 @@ import type { AeroflyAircraft } from "@fboes/aerofly-data/data/aircraft-liveries
 import { SkyVectorUrl } from "../../core/data/SkyVectorUrl.js";
 import type { Config } from "../../core/io/Config.js";
 import type { AeroflylightCategoryUs, AeroflylightCategoryIcao } from "../../core/util/AeroflyFlightHelper.js";
-import {
-    sunPositionNameString,
-    type AeroflyFlightFormatterSunPosition,
-} from "../../core/formatter/AeroflyFlightFormatter.js";
 import { ErrorDetail } from "../../core/util/ErrorFormatted.js";
 
 export class AppState {
@@ -23,7 +19,8 @@ export class AppState {
             date: string;
             time: string;
             timeZoneOffset_h: number;
-            sunPosition: AeroflyFlightFormatterSunPosition;
+            sunPositionString: AeroflyFlightFormatter.AeroflyFlightformatterSunPositionExtended;
+            sunPositionElevation_deg: number;
         };
     };
 
@@ -77,7 +74,8 @@ export class AppState {
     protected getDateTime() {
         const localTime = AeroflyFlightHelper.getLocalTimeAndDate(this.aeroflyFlight);
         const timeZoneOffset_h = AeroflyFlightHelper.getLocalTimeZoneOffset(this.aeroflyFlight);
-        const sunPosition = sunPositionNameString(this.aeroflyFlight);
+        const sunPositionElevation_deg = AeroflyFlightHelper.getSunPosition(this.aeroflyFlight).elevation;
+        const sunPositionString = AeroflyFlightFormatter.sunPositionNameExtendedFromElevation(sunPositionElevation_deg);
 
         return {
             utc: {
@@ -87,7 +85,8 @@ export class AppState {
             local: {
                 ...this.formatDateTime(localTime),
                 timeZoneOffset_h,
-                sunPosition,
+                sunPositionString,
+                sunPositionElevation_deg,
             },
         };
     }

@@ -3,7 +3,7 @@ import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebCompo
 import { registerElement } from "../../renderer/registerElement.js";
 import { registerShortcut, htmlShortcutString } from "../../renderer/registerShortcut.js";
 import type { IconWebComponent } from "../util/IconWebComponent.js";
-import type { AeroflyFlightFormatterSunPosition } from "../../../core/formatter/AeroflyFlightFormatter.js";
+import type { AeroflyFlightformatterSunPositionExtended } from "../../../core/formatter/AeroflyFlightFormatter.js";
 
 export type TimeAndDateWebComponentState = {
     utcDate: string; // YYYY-MM-DD
@@ -108,10 +108,10 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
             this.elements.timeLocal.value = state.dateTime.local.time;
 
             // Sun Position
-            const sunPosition = this.convertSunPositionToIcon(state.dateTime.local.sunPosition);
-            this.elements.sunPosition.title = state.dateTime.local.sunPosition;
+            const sunPosition = this.convertSunPositionToIcon(state.dateTime.local.sunPositionString);
+            this.elements.sunPosition.title = `${state.dateTime.local.sunPositionString} (${state.dateTime.local.sunPositionElevation_deg.toFixed()}°)`;
             this.elements.sunPosition.icon = sunPosition;
-            this.elements.sunPosition.classList = `output ${sunPosition.toLowerCase()}`;
+            this.elements.sunPosition.classList = `output ${state.dateTime.local.sunPositionString.toLowerCase()}`;
 
             this.checkWarning();
         });
@@ -119,11 +119,14 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
         this.addEventListener("input", this.handleChange);
         this.shortcut = registerShortcut(this.shortcutKey, this.setNow);
     }
-    convertSunPositionToIcon(sunPosition: AeroflyFlightFormatterSunPosition): string {
+
+    convertSunPositionToIcon(sunPosition: AeroflyFlightformatterSunPositionExtended): string {
         switch (sunPosition) {
             case "Day":
                 return "sun";
-            case "Twilight":
+            case "Twilight-Civil":
+            case "Twilight-Nautical":
+            case "Twilight-Astronomical":
                 return "sunset";
             case "Night":
                 return "moon";

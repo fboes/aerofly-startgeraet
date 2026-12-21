@@ -824,15 +824,20 @@ startgeraet-wind {
 
 startgeraet-time-and-date {
     .section-pill startgeraet-icon {
-        &.sun {
+        &.day {
             background-color: var(--color-green);
         }
 
-        &.sunset {
+        &.twilight-civil {
             background-color: var(--color-blue);
         }
 
-        &.moon {
+        &.twilight-nautical {
+            background-color: var(--color-purple);
+        }
+
+        &.twilight-astronomical,
+        &.night {
             background-color: var(--color-black);
         }
     }

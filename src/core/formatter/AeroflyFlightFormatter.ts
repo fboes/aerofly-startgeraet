@@ -15,6 +15,13 @@ import { numberFormat } from "./numberFormat.js";
 
 export type AeroflyFlightFormatterSunPosition = "Day" | "Night" | "Twilight";
 
+export type AeroflyFlightformatterSunPositionExtended =
+    | "Day"
+    | "Twilight-Civil"
+    | "Twilight-Nautical"
+    | "Twilight-Astronomical"
+    | "Night";
+
 /**
  * Additional methods to have human-readable representations of `AeroflyFlight` properties.
  */
@@ -190,11 +197,34 @@ export function cloudString(aeroflyFlight: AeroflyFlight, join = " | "): string 
 export function sunPositionNameString(aeroflyFlight: AeroflyFlight): AeroflyFlightFormatterSunPosition {
     const solarElevationAngleDeg = getSunPosition(aeroflyFlight).elevation;
 
+    return sunPositionNameFromElevation(solarElevationAngleDeg);
+}
+
+export function sunPositionNameFromElevation(solarElevationAngleDeg: number): AeroflyFlightFormatterSunPosition {
     if (solarElevationAngleDeg >= 0) {
         return "Day";
     }
     if (solarElevationAngleDeg >= -6) {
         return "Twilight";
+    }
+
+    return "Night";
+}
+
+export function sunPositionNameExtendedFromElevation(
+    solarElevationAngleDeg: number,
+): AeroflyFlightformatterSunPositionExtended {
+    if (solarElevationAngleDeg >= 0) {
+        return "Day";
+    }
+    if (solarElevationAngleDeg >= -6) {
+        return "Twilight-Civil";
+    }
+    if (solarElevationAngleDeg >= -12) {
+        return "Twilight-Nautical";
+    }
+    if (solarElevationAngleDeg >= -18) {
+        return "Twilight-Astronomical";
     }
 
     return "Night";
