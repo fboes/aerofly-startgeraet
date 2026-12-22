@@ -92,6 +92,7 @@ export class AeroflyFlightServiceHandler {
     registerHandlers() {
         this.ipcMain.handle("config:set", (event: IpcMainInvokeEvent, config: SettingsWebComponentState) => {
             this.service.config.mainMcfDirectory = config.mainMcfFilePath;
+            this.service.config.aeroflyApplicationDirectory = config.aeroflyApplicationDirectory;
             this.service.config.theme = config.theme;
             nativeTheme.themeSource = config.theme;
             this.service.config.fontSizePercent = config.fontSizePercent;

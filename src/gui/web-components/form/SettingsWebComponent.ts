@@ -43,14 +43,14 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
         <div class="form-group">
             <label for="settings-mainmcffilepath">Directory containing main.mcf file</label>
             <span class="d-flex">
-                <input id="settings-mainmcffilepath" type="text" required />
+                <input id="settings-mainmcffilepath" type="text" required="required" />
                 <button id="choose-mainmcffilepath">Choose</button>
             </span>
         </div>
         <div class="form-group">
             <label for="settings-aerofly-applicationdirectory">Directory containing Aerofly FS 4</label>
             <span class="d-flex">
-                <input id="settings-aerofly-applicationdirectory" type="text" required />
+                <input id="settings-aerofly-applicationdirectory" type="text" />
                 <button id="choose-aerofly-applicationdirectory">Choose</button>
             </span>
         </div>
