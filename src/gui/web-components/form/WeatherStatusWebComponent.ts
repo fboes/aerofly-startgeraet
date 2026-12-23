@@ -31,7 +31,7 @@ export class WeatherStatusWebComponent extends BaseStateSubscriberWebComponent {
         this.subscribeToStateUpdates((state) => {
             const isMixed = state.flightCategory.us !== state.flightCategory.icao;
 
-            this.elements.mixedSpan.style.display = isMixed ? "inline" : "none";
+            this.elements.mixedSpan.classList.toggle("d-none", !isMixed);
 
             this.elements.flightCategoryUs.innerText = state.flightCategory.us;
             this.elements.flightCategoryUs.title = `US flight category: ` + state.flightCategory.us;
