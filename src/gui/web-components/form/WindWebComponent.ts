@@ -1,7 +1,7 @@
 import { sendToMain } from "../../renderer/sendToMain.js";
 import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebComponent.base.js";
 import { registerElement } from "../../renderer/registerElement.js";
-import { WindStatusWebComponent } from "./WindStatusWebComponent.js";
+import { WindStatusWebComponent } from "../status/WindStatusWebComponent.js";
 
 export type WindWebComponentState = {
     speed_kts: number;

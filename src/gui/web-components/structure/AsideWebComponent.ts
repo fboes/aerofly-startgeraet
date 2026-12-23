@@ -1,5 +1,5 @@
 import { registerElement } from "../../renderer/registerElement.js";
-import { FlightBriefingWebComponent } from "../form/FlightBriefingWebComponent.js";
+import { FlightBriefingWebComponent } from "../status/FlightBriefingWebComponent.js";
 
 export class AsideWebComponent extends HTMLElement {
     private isInitialized = false;

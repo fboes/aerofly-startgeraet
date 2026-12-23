@@ -2,7 +2,7 @@ import { AircraftWebComponent } from "../form/AircraftWebComponent.js";
 import { CloudsWebComponent } from "../form/CloudsWebComponent.js";
 import { FlightplanWebComponent } from "../form/FlightplanWebComponent.js";
 import { CruiseWebComponent } from "../form/CruiseWebComponent.js";
-import { WeatherStatusWebComponent } from "../form/WeatherStatusWebComponent.js";
+import { WeatherStatusWebComponent } from "../status/WeatherStatusWebComponent.js";
 import { TemperatureWebComponent } from "../form/TemperatureWebComponent.js";
 import { TimeAndDateWebComponent } from "../form/TimeAndDateWebComponent.js";
 import { VisibilityWebComponent } from "../form/VisibilityWebComponent.js";
