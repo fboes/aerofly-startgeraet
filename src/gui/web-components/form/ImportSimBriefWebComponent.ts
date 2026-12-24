@@ -40,7 +40,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
 
     <div class="form-group w-100">
       <label for="settings-simbriefusername">SimBrief username</label>
-      <input id="settings-simbriefusername" type="text" pattern="[A-Za-z0-9]+" required="required" />
+      <input id="settings-simbriefusername" type="text" pattern="[A-Za-z0-9]+" required="required" autocomplete="username" />
     </div>
     <div class="form-group w-100">
         <label for="setting-simbrief-weather">Use SimBrief weather on import</label>
@@ -98,6 +98,7 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
 
         this.elements.importSimBrief.addEventListener("click", this.handleClick);
         this.elements.quickAction.addEventListener("click", this.handleQuickClick);
+        this.addEventListener("change", this.handleChange);
         this.shortcut = registerShortcut(this.shortcutKey, () => {
             this.elements.dialog.showModal();
         });
@@ -107,10 +108,15 @@ export class ImportSimBriefWebComponent extends BaseStateSubscriberWebComponent 
         super.disconnectedCallback();
         this.elements.importSimBrief.removeEventListener("click", this.handleClick);
         this.elements.quickAction.removeEventListener("click", this.handleQuickClick);
+        this.addEventListener("change", this.handleChange);
         if (this.shortcut) {
             this.shortcut();
         }
     }
+
+    private handleChange = async () => {
+        await sendToMain<NotificationEventPayload<undefined>>("flightplan:store-simbrief-settings", this.state);
+    };
 
     private handleQuickClick = async (event: Event) => {
         const state = this.state;
