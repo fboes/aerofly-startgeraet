@@ -95,6 +95,7 @@ export class AeroflyFlightServiceHandler {
             this.service.config.theme = config.theme;
             nativeTheme.themeSource = config.theme;
             this.service.config.fontSizePercent = config.fontSizePercent;
+            this.service.config.syncTimeOnStartup = config.syncTimeOnStartup;
             this.sendStateUpdate();
         });
 
