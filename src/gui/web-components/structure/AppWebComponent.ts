@@ -1,6 +1,6 @@
 import { HeaderWebComponent } from "./HeaderWebComponent.js";
 import { MainWebComponent } from "./MainWebComponent.js";
-import { NotificationWebComponent } from "../util/NotificationWebComponent.js";
+import { NotificationWebComponent } from "../status/NotificationWebComponent.js";
 import { FooterWebComponent } from "./FooterWebComponent.js";
 import { registerElement } from "../../renderer/registerElement.js";
 import { AsideWebComponent } from "./AsideWebComponent.js";

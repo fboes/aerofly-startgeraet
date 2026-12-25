@@ -5,6 +5,7 @@
 - Added application aircraft parser
 - Changed organization of aircraft in GUI menu
 - Improved form layout
+- Added start-up task: Synchronized time
 
 ## [2.9.1] - 2026-12-16
 

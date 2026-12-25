@@ -96,6 +96,7 @@ export class AeroflyFlightServiceHandler {
             this.service.config.theme = config.theme;
             nativeTheme.themeSource = config.theme;
             this.service.config.fontSizePercent = config.fontSizePercent;
+            this.service.config.syncTimeOnStartup = config.syncTimeOnStartup;
             this.sendStateUpdate();
         });
 
@@ -159,6 +160,7 @@ export class AeroflyFlightServiceHandler {
         this.ipcMain.handle("config:choose-aerofly-application-directory", this.chooseAeroflyApplicationDirectory);
         this.ipcMain.handle("flightplan:set", this.setFlightplan);
         this.ipcMain.handle("flightplan:import-simbrief", this.importSimbrief);
+        this.ipcMain.handle("flightplan:store-simbrief-settings", this.storeSimbriefSettings);
         this.ipcMain.handle("flightplan:import-file", this.openDialogAndImportFile);
         this.ipcMain.handle(
             "flightplan:import-flightplan-index",
@@ -277,9 +279,7 @@ export class AeroflyFlightServiceHandler {
         simBrief: ImportSimBriefWebComponentState,
     ): Promise<NotificationEventPayload<undefined>> => {
         try {
-            this.service.config.simBriefUserName = simBrief.simBriefUserName;
-            this.service.config.useSimBriefWeather = simBrief.useSimBriefWeather;
-            this.service.config.keepSimBriefTocTod = simBrief.keepSimBriefTocTod;
+            this.storeSimbriefSettings(event, simBrief);
             await this.service.importFlightplanFromSimBrief(
                 simBrief.simBriefUserName,
                 simBrief.useSimBriefWeather,
@@ -291,6 +291,12 @@ export class AeroflyFlightServiceHandler {
         }
 
         return createNotificationPayload("Successfully imported flightplan from SimBrief", "success");
+    };
+
+    private storeSimbriefSettings = async (event: IpcMainInvokeEvent, simBrief: ImportSimBriefWebComponentState) => {
+        this.service.config.simBriefUserName = simBrief.simBriefUserName;
+        this.service.config.useSimBriefWeather = simBrief.useSimBriefWeather;
+        this.service.config.keepSimBriefTocTod = simBrief.keepSimBriefTocTod;
     };
 
     private openDialogAndImportFile = async (): Promise<

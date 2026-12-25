@@ -78,16 +78,22 @@ export class AeroflyFlightService {
         this.aeroflyMainConfigReader = new AeroflyMainConfigReader(this.config);
         this.aeroflyFlight = new AeroflyFlightFallback();
         this.setAircraft(this.aeroflyFlight.aircraft.name, this.aeroflyFlight.aircraft.paintscheme);
-        if (this.config.syncTimeOnStartup) {
-            this.aeroflyFlight.timeUtc.time = new Date();
-        }
     }
 
     // ----------------------------------------------------------
 
+    /**
+     * Read main.mcf and set its values to `this.aeroflyFlight`. Afterwards
+     * will potentially overwrite the time to now if the appropriate
+     * configuration option has been set.
+     */
     readMainMcf() {
         this.aeroflyFlight = this.aeroflyMainConfigReader.read();
         this.updateCurrentAircraft();
+
+        if (this.config.syncTimeOnStartup) {
+            this.aeroflyFlight.timeUtc.time = new Date();
+        }
     }
 
     // ----------------------------------------------------------

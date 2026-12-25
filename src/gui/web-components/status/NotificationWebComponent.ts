@@ -4,7 +4,7 @@ import {
     type NotificationEventPayload,
     type NotificationEventType,
 } from "../../renderer/notificationEventHandler.js";
-import { BaseStateSubscriberWebComponent } from "./StateSubscriberWebComponent.base.js";
+import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebComponent.base.js";
 import { registerElement } from "../../renderer/registerElement.js";
 import { html } from "../../../core/formatter/html.js";
 

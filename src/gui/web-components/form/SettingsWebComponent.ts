@@ -8,6 +8,7 @@ export type SettingsWebComponentState = {
     aeroflyApplicationDirectory: string;
     theme: ConfigTheme;
     fontSizePercent: number;
+    syncTimeOnStartup: boolean;
 };
 
 export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
@@ -20,6 +21,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
         aeroflyApplicationDirectoryChooser: HTMLButtonElement;
         theme: HTMLSelectElement;
         fontSizePercent: HTMLSelectElement;
+        syncTimeOnStartup: HTMLInputElement;
     };
 
     get state(): SettingsWebComponentState {
@@ -28,6 +30,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             aeroflyApplicationDirectory: this.elements.aeroflyApplicationDirectory.value,
             theme: this.elements.theme.value as ConfigTheme,
             fontSizePercent: Number(this.elements.fontSizePercent.value),
+            syncTimeOnStartup: this.elements.syncTimeOnStartup.checked,
         };
     }
 
@@ -72,6 +75,14 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
         </div>
     </section>
 
+    <h3>Start-up</h3>
+    <section>
+        <div class="form-check w-100">
+            <input id="settings-snyctimeonstartup" type="checkbox" value="1" />
+            <label for="settings-snyctimeonstartup">Sync time on start-up</label>
+        </div>
+    </section>
+
     <button commandfor="dialog-settings" command="close" title="Close">✕</button>
 </dialog>
         `;
@@ -87,6 +98,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             ) as HTMLButtonElement,
             theme: this.querySelector("#settings-theme") as HTMLSelectElement,
             fontSizePercent: this.querySelector("#settings-fontsizepercent") as HTMLSelectElement,
+            syncTimeOnStartup: this.querySelector("#settings-snyctimeonstartup") as HTMLInputElement,
         };
     }
 
@@ -104,6 +116,7 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             const fontSize = state.config.fontSizePercent ?? 93.75;
             this.elements.fontSizePercent.value = fontSize.toString();
             document.documentElement.style.fontSize = `${fontSize}%`;
+            this.elements.syncTimeOnStartup.checked = state.config.syncTimeOnStartup;
         });
 
         this.addEventListener("input", this.handleChange);

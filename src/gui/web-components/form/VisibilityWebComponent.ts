@@ -2,7 +2,7 @@ import { sendToMain } from "../../renderer/sendToMain.js";
 import { BaseStateSubscriberWebComponent } from "../util/StateSubscriberWebComponent.base.js";
 import { registerElement } from "../../renderer/registerElement.js";
 import { UNIT_METER_PER_SM } from "../../../core/util/units.js";
-import { WeatherStatusWebComponent } from "./WeatherStatusWebComponent.js";
+import { WeatherStatusWebComponent } from "../status/WeatherStatusWebComponent.js";
 
 export type VisibilityWebComponentState = {
     visibilityMeters: number;
