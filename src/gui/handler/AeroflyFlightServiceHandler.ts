@@ -96,7 +96,9 @@ export class AeroflyFlightServiceHandler {
             this.service.config.theme = config.theme;
             nativeTheme.themeSource = config.theme;
             this.service.config.fontSizePercent = config.fontSizePercent;
+            this.service.config.syncSimBriefOnStartup = config.syncSimBriefOnStartup;
             this.service.config.syncTimeOnStartup = config.syncTimeOnStartup;
+            this.service.config.syncMetarOnStartup = config.syncMetarOnStartup;
             this.sendStateUpdate();
         });
 
@@ -337,6 +339,7 @@ export class AeroflyFlightServiceHandler {
 
     async importFlightplanFromFile(
         filepath: string,
+        initial: boolean = false,
     ): Promise<NotificationEventPayload<ImportWebComponentPayload | undefined>> {
         try {
             const flightplans = await this.service.getImportableFlightplans(filepath);
@@ -352,7 +355,7 @@ export class AeroflyFlightServiceHandler {
             }
 
             await this.service.importFlightplanFromFile(filepath);
-            this.sendStateUpdate();
+            this.sendStateUpdate(initial);
         } catch (error) {
             return createNotificationErrorPayload(error);
         }

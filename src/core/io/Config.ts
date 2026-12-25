@@ -54,6 +54,8 @@ export type ConfigData = {
     importDirectory: string;
     exportDirectory: string;
     syncTimeOnStartup: boolean;
+    syncMetarOnStartup: boolean;
+    syncSimBriefOnStartup: boolean;
     theme: ConfigTheme;
     lastUpdateCheck: string; // Date.toISOString()
     window: {
@@ -76,6 +78,8 @@ export const CONFIG_DEFAULTS: ConfigData = {
     importDirectory: path.join(os.homedir(), "Downloads"),
     exportDirectory: path.join(os.homedir(), "Downloads"),
     syncTimeOnStartup: false,
+    syncMetarOnStartup: false,
+    syncSimBriefOnStartup: false,
     theme: "system",
     lastUpdateCheck: new Date("1970-01-01T00:00:00.000Z").toISOString(),
     window: {
@@ -180,6 +184,22 @@ export class Config {
 
     set syncTimeOnStartup(syncTimeOnStartup: boolean) {
         this.conf.set("syncTimeOnStartup", syncTimeOnStartup);
+    }
+
+    get syncMetarOnStartup(): boolean {
+        return this.conf.get("syncMetarOnStartup");
+    }
+
+    set syncMetarOnStartup(syncMetarOnStartup: boolean) {
+        this.conf.set("syncMetarOnStartup", syncMetarOnStartup);
+    }
+
+    get syncSimBriefOnStartup(): boolean {
+        return this.conf.get("syncSimBriefOnStartup");
+    }
+
+    set syncSimBriefOnStartup(syncSimBriefOnStartup: boolean) {
+        this.conf.set("syncSimBriefOnStartup", syncSimBriefOnStartup);
     }
 
     /**

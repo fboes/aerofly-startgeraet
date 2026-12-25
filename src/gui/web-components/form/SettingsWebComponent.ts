@@ -8,7 +8,9 @@ export type SettingsWebComponentState = {
     aeroflyApplicationDirectory: string;
     theme: ConfigTheme;
     fontSizePercent: number;
+    syncSimBriefOnStartup: boolean;
     syncTimeOnStartup: boolean;
+    syncMetarOnStartup: boolean;
 };
 
 export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
@@ -21,7 +23,9 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
         aeroflyApplicationDirectoryChooser: HTMLButtonElement;
         theme: HTMLSelectElement;
         fontSizePercent: HTMLSelectElement;
+        syncSimBriefOnStartup: HTMLInputElement;
         syncTimeOnStartup: HTMLInputElement;
+        syncMetarOnStartup: HTMLInputElement;
     };
 
     get state(): SettingsWebComponentState {
@@ -30,7 +34,9 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             aeroflyApplicationDirectory: this.elements.aeroflyApplicationDirectory.value,
             theme: this.elements.theme.value as ConfigTheme,
             fontSizePercent: Number(this.elements.fontSizePercent.value),
+            syncSimBriefOnStartup: this.elements.syncSimBriefOnStartup.checked,
             syncTimeOnStartup: this.elements.syncTimeOnStartup.checked,
+            syncMetarOnStartup: this.elements.syncMetarOnStartup.checked,
         };
     }
 
@@ -78,8 +84,16 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
     <h3>Start-up</h3>
     <section>
         <div class="form-check w-100">
-            <input id="settings-snyctimeonstartup" type="checkbox" value="1" />
-            <label for="settings-snyctimeonstartup">Sync time on start-up</label>
+            <input id="settings-syncsimbriefonstartup" type="checkbox" value="1" />
+            <label for="settings-syncsimbriefonstartup">Fetch SimBrief on start-up</label>
+        </div>
+        <div class="form-check w-100">
+            <input id="settings-synctimeonstartup" type="checkbox" value="1" />
+            <label for="settings-synctimeonstartup">Sync time on start-up</label>
+        </div>
+        <div class="form-check w-100">
+            <input id="settings-syncmetaronstartup" type="checkbox" value="1" />
+            <label for="settings-syncmetaronstartup">Fetch METAR on start-up</label>
         </div>
     </section>
 
@@ -98,7 +112,9 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             ) as HTMLButtonElement,
             theme: this.querySelector("#settings-theme") as HTMLSelectElement,
             fontSizePercent: this.querySelector("#settings-fontsizepercent") as HTMLSelectElement,
-            syncTimeOnStartup: this.querySelector("#settings-snyctimeonstartup") as HTMLInputElement,
+            syncSimBriefOnStartup: this.querySelector("#settings-syncsimbriefonstartup") as HTMLInputElement,
+            syncTimeOnStartup: this.querySelector("#settings-synctimeonstartup") as HTMLInputElement,
+            syncMetarOnStartup: this.querySelector("#settings-syncmetaronstartup") as HTMLInputElement,
         };
     }
 
@@ -116,7 +132,10 @@ export class SettingsWebComponent extends BaseStateSubscriberWebComponent {
             const fontSize = state.config.fontSizePercent ?? 93.75;
             this.elements.fontSizePercent.value = fontSize.toString();
             document.documentElement.style.fontSize = `${fontSize}%`;
+
+            this.elements.syncSimBriefOnStartup.checked = state.config.syncSimBriefOnStartup;
             this.elements.syncTimeOnStartup.checked = state.config.syncTimeOnStartup;
+            this.elements.syncMetarOnStartup.checked = state.config.syncMetarOnStartup;
         });
 
         this.addEventListener("input", this.handleChange);
