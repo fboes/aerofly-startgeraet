@@ -128,6 +128,11 @@ export class AeroflyFlightServiceHandler {
             this.sendStateUpdate();
         });
 
+        this.ipcMain.handle("date-time:set:now", () => {
+            this.service.setTimeAndDate("now");
+            this.sendStateUpdate();
+        });
+
         this.ipcMain.handle(
             "temperature:set",
             (event: IpcMainInvokeEvent, temperature: TemperatureWebComponentState) => {

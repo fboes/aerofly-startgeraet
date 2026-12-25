@@ -180,12 +180,7 @@ export class TimeAndDateWebComponent extends BaseStateSubscriberWebComponent {
     };
 
     private setNow = () => {
-        const now = new Date();
-        this.elements.dateUtc.value =
-            now.getUTCFullYear().toString() + "-" + this.pad(now.getUTCMonth() + 1) + "-" + this.pad(now.getUTCDate());
-        this.elements.timeUtc.value = this.pad(now.getUTCHours()) + ":" + this.pad(now.getUTCMinutes());
-        this.setLocalFromUtc();
-        this.handleChange();
+        sendToMain("date-time:set:now");
     };
 
     private pad(t: string | number) {
