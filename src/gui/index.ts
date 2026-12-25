@@ -61,7 +61,7 @@ function createWindow() {
     win.webContents.on("did-finish-load", () => {
         flightService = service;
         if (fileToOpen) {
-            service.importFlightplanFromFile(fileToOpen);
+            service.importFlightplanFromFile(fileToOpen, true);
             fileToOpen = null;
         }
         service.sendStateUpdate(true);
