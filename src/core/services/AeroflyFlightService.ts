@@ -281,7 +281,7 @@ export class AeroflyFlightService {
 
     /**
      * Will set the current aircraft position to match the current origin
-     * airport or runway. If the current aircraft position is already close
+     * airport or runway. If the current aircraft psetosition is already close
      * to either of those, no resetting will occur, but if `force` is set.
      *
      * @param force Do not check proximity
@@ -476,8 +476,12 @@ export class AeroflyFlightService {
 
     // ----------------------------------------------------------
 
+    /**
+     * @param timeDate date string parsable via `Date`, or `now`
+     * @returns the Aerofly date / time object
+     */
     setTimeAndDate(timeDate: string): AeroflyTimeUtc {
-        this.aeroflyFlight.timeUtc.time = new Date(timeDate);
+        this.aeroflyFlight.timeUtc.time = timeDate === "now" ? new Date() : new Date(timeDate);
         return this.aeroflyFlight.timeUtc;
     }
 
