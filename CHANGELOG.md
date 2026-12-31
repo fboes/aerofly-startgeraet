@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-31
+
 - Added application aircraft parser
 - Changed organization of aircraft in GUI menu
 - Improved form layout
